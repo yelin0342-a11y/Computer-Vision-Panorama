@@ -1,0 +1,50 @@
+[
+  {
+    "pair": 0,
+    "direction": "forward",
+    "interpolation": "nearest",
+    "holes_in_inverse_footprint": 806688
+  },
+  {
+    "pair": 0,
+    "direction": "forward",
+    "interpolation": "bilinear",
+    "holes_in_inverse_footprint": 91566
+  },
+  {
+    "pair": 0,
+    "direction": "inverse",
+    "interpolation": "nearest",
+    "holes_in_inverse_footprint": 0
+  },
+  {
+    "pair": 0,
+    "direction": "inverse",
+    "interpolation": "bilinear",
+    "holes_in_inverse_footprint": 0
+  },
+  {
+    "pair": 1,
+    "direction": "forward",
+    "interpolation": "nearest",
+    "holes_in_inverse_footprint": 635452
+  },
+  {
+    "pair": 1,
+    "direction": "forward",
+    "interpolation": "bilinear",
+    "holes_in_inverse_footprint": 28508
+  },
+  {
+    "pair": 1,
+    "direction": "inverse",
+    "interpolation": "nearest",
+    "holes_in_inverse_footprint": 0
+  },
+  {
+    "pair": 1,
+    "direction": "inverse",
+    "interpolation": "bilinear",
+    "holes_in_inverse_footprint": 0
+  }
+]

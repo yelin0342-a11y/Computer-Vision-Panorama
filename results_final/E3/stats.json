@@ -1,0 +1,58 @@
+[
+  {
+    "pair": 0,
+    "normalized": false,
+    "refit": false,
+    "mean_check_error_px": 12.207753812338556,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "normalized": false,
+    "refit": true,
+    "mean_check_error_px": 11.154303046586843,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "normalized": true,
+    "refit": false,
+    "mean_check_error_px": 12.207753812415865,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "normalized": true,
+    "refit": true,
+    "mean_check_error_px": 10.143806258241145,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "normalized": false,
+    "refit": false,
+    "mean_check_error_px": 8.621096235668368,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "normalized": false,
+    "refit": true,
+    "mean_check_error_px": 8.613726736212922,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "normalized": true,
+    "refit": false,
+    "mean_check_error_px": 8.621096235652733,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "normalized": true,
+    "refit": true,
+    "mean_check_error_px": 8.657153189330723,
+    "inliers": 11
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "interval": 5,
+    "pair_count": 96,
+    "mean_inliers": 239.98958333333334,
+    "last_frame_error_px": 6.937799879540913,
+    "max_error_px": 15.014269531905288
+  },
+  {
+    "interval": 15,
+    "pair_count": 32,
+    "mean_inliers": 191.65625,
+    "last_frame_error_px": 7.056312841080266,
+    "max_error_px": 14.82071824612742
+  },
+  {
+    "interval": 30,
+    "pair_count": 16,
+    "mean_inliers": 140.875,
+    "last_frame_error_px": 6.018263184527311,
+    "max_error_px": 9.886897283164297
+  },
+  {
+    "interval": 60,
+    "pair_count": 8,
+    "mean_inliers": 78.5,
+    "last_frame_error_px": 11.535223459961987,
+    "max_error_px": 20.05557061523207
+  }
+]

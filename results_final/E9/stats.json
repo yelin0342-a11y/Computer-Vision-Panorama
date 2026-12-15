@@ -1,0 +1,40 @@
+[
+  {
+    "set": "set1",
+    "pair": 0,
+    "matches": 7,
+    "inliers": 6,
+    "inlier_ratio": 0.8571428571428571,
+    "mean_inlier_error_px": 0.481028218976503
+  },
+  {
+    "set": "set1",
+    "pair": 1,
+    "matches": 24,
+    "inliers": 11,
+    "inlier_ratio": 0.4583333333333333,
+    "mean_inlier_error_px": 0.8540526945614602
+  },
+  {
+    "set": "set2",
+    "pair": 0,
+    "matches": 11,
+    "failure": "degenerate sample"
+  },
+  {
+    "set": "set2",
+    "pair": 1,
+    "matches": 16,
+    "inliers": 6,
+    "inlier_ratio": 0.375,
+    "mean_inlier_error_px": 0.6621108032659
+  },
+  {
+    "set": "set2",
+    "pair": 2,
+    "matches": 13,
+    "inliers": 5,
+    "inlier_ratio": 0.38461538461538464,
+    "mean_inlier_error_px": 0.07237024695827311
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "detector": "harris",
+    "pair": "down_1.5",
+    "matches": 6,
+    "correct": 3,
+    "precision": 0.5
+  },
+  {
+    "detector": "harris",
+    "pair": "down_2",
+    "matches": 4,
+    "correct": 2,
+    "precision": 0.5
+  },
+  {
+    "detector": "harris",
+    "pair": "down_3",
+    "matches": 2,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "detector": "harris",
+    "pair": "0-1",
+    "matches": 49,
+    "proxy_correct": 1,
+    "proxy_precision": 0.02040816326530612
+  },
+  {
+    "detector": "harris",
+    "pair": "1-2",
+    "matches": 54,
+    "proxy_correct": 3,
+    "proxy_precision": 0.05555555555555555
+  },
+  {
+    "detector": "sift",
+    "pair": "down_1.5",
+    "matches": 20,
+    "correct": 2,
+    "precision": 0.1
+  },
+  {
+    "detector": "sift",
+    "pair": "down_2",
+    "matches": 14,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "detector": "sift",
+    "pair": "down_3",
+    "matches": 35,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "detector": "sift",
+    "pair": "0-1",
+    "matches": 12,
+    "proxy_correct": 0,
+    "proxy_precision": 0.0
+  },
+  {
+    "detector": "sift",
+    "pair": "1-2",
+    "matches": 24,
+    "proxy_correct": 3,
+    "proxy_precision": 0.125
+  }
+]

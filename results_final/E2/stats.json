@@ -1,0 +1,68 @@
+[
+  {
+    "ratio": "None",
+    "pair": 0,
+    "matches": 721,
+    "inliers": 22,
+    "inlier_ratio": 0.030513176144244106,
+    "best_iteration": 413,
+    "estimated_iterations_99pct": 5312462
+  },
+  {
+    "ratio": "None",
+    "pair": 1,
+    "matches": 728,
+    "inliers": 24,
+    "inlier_ratio": 0.03296703296703297,
+    "best_iteration": 427,
+    "estimated_iterations_99pct": 3898756
+  },
+  {
+    "ratio": "0.6",
+    "pair": 0,
+    "matches": 3,
+    "failure": "insufficient matches"
+  },
+  {
+    "ratio": "0.6",
+    "pair": 1,
+    "matches": 0,
+    "failure": "insufficient matches"
+  },
+  {
+    "ratio": "0.75",
+    "pair": 0,
+    "matches": 7,
+    "inliers": 6,
+    "inlier_ratio": 0.8571428571428571,
+    "best_iteration": 288,
+    "estimated_iterations_99pct": 6
+  },
+  {
+    "ratio": "0.75",
+    "pair": 1,
+    "matches": 24,
+    "inliers": 11,
+    "inlier_ratio": 0.4583333333333333,
+    "best_iteration": 163,
+    "estimated_iterations_99pct": 103
+  },
+  {
+    "ratio": "0.9",
+    "pair": 0,
+    "matches": 63,
+    "inliers": 17,
+    "inlier_ratio": 0.2698412698412698,
+    "best_iteration": 212,
+    "estimated_iterations_99pct": 867
+  },
+  {
+    "ratio": "0.9",
+    "pair": 1,
+    "matches": 136,
+    "inliers": 22,
+    "inlier_ratio": 0.16176470588235295,
+    "best_iteration": 485,
+    "estimated_iterations_99pct": 6723
+  }
+]

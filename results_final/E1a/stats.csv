@@ -1,0 +1,11 @@
+﻿detector,pair,matches,correct,precision,proxy_correct,proxy_precision
+harris,down_1.5,6,3,0.5,,
+harris,down_2,4,2,0.5,,
+harris,down_3,2,0,0.0,,
+harris,0-1,49,,,1,0.02040816326530612
+harris,1-2,54,,,3,0.05555555555555555
+sift,down_1.5,20,2,0.1,,
+sift,down_2,14,0,0.0,,
+sift,down_3,35,0,0.0,,
+sift,0-1,12,,,0,0.0
+sift,1-2,24,,,3,0.125

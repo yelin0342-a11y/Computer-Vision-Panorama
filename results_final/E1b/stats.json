@@ -1,0 +1,338 @@
+[
+  {
+    "variant": "baseline",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 20,
+    "correct": 2,
+    "precision": 0.1
+  },
+  {
+    "variant": "baseline",
+    "transform": "scale",
+    "value": 2,
+    "matches": 14,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "baseline",
+    "transform": "scale",
+    "value": 3,
+    "matches": 35,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "baseline",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 72,
+    "correct": 58,
+    "precision": 0.8055555555555556
+  },
+  {
+    "variant": "baseline",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 41,
+    "correct": 28,
+    "precision": 0.6829268292682927
+  },
+  {
+    "variant": "baseline",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 273,
+    "correct": 263,
+    "precision": 0.9633699633699634
+  },
+  {
+    "variant": "add_scale",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 53,
+    "correct": 34,
+    "precision": 0.6415094339622641
+  },
+  {
+    "variant": "add_scale",
+    "transform": "scale",
+    "value": 2,
+    "matches": 24,
+    "correct": 5,
+    "precision": 0.20833333333333334
+  },
+  {
+    "variant": "add_scale",
+    "transform": "scale",
+    "value": 3,
+    "matches": 23,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "add_scale",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 45,
+    "correct": 39,
+    "precision": 0.8666666666666667
+  },
+  {
+    "variant": "add_scale",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 43,
+    "correct": 23,
+    "precision": 0.5348837209302325
+  },
+  {
+    "variant": "add_scale",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 244,
+    "correct": 241,
+    "precision": 0.9877049180327869
+  },
+  {
+    "variant": "add_gaussian",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 60,
+    "correct": 34,
+    "precision": 0.5666666666666667
+  },
+  {
+    "variant": "add_gaussian",
+    "transform": "scale",
+    "value": 2,
+    "matches": 23,
+    "correct": 5,
+    "precision": 0.21739130434782608
+  },
+  {
+    "variant": "add_gaussian",
+    "transform": "scale",
+    "value": 3,
+    "matches": 26,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "add_gaussian",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 41,
+    "correct": 32,
+    "precision": 0.7804878048780488
+  },
+  {
+    "variant": "add_gaussian",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 27,
+    "correct": 18,
+    "precision": 0.6666666666666666
+  },
+  {
+    "variant": "add_gaussian",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 243,
+    "correct": 241,
+    "precision": 0.9917695473251029
+  },
+  {
+    "variant": "full",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 57,
+    "correct": 31,
+    "precision": 0.543859649122807
+  },
+  {
+    "variant": "full",
+    "transform": "scale",
+    "value": 2,
+    "matches": 23,
+    "correct": 4,
+    "precision": 0.17391304347826086
+  },
+  {
+    "variant": "full",
+    "transform": "scale",
+    "value": 3,
+    "matches": 41,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "full",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 53,
+    "correct": 45,
+    "precision": 0.8490566037735849
+  },
+  {
+    "variant": "full",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 30,
+    "correct": 26,
+    "precision": 0.8666666666666667
+  },
+  {
+    "variant": "full",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 243,
+    "correct": 241,
+    "precision": 0.9917695473251029
+  },
+  {
+    "variant": "remove_scale",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 14,
+    "correct": 1,
+    "precision": 0.07142857142857142
+  },
+  {
+    "variant": "remove_scale",
+    "transform": "scale",
+    "value": 2,
+    "matches": 3,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "remove_scale",
+    "transform": "scale",
+    "value": 3,
+    "matches": 40,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "remove_scale",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 80,
+    "correct": 66,
+    "precision": 0.825
+  },
+  {
+    "variant": "remove_scale",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 37,
+    "correct": 31,
+    "precision": 0.8378378378378378
+  },
+  {
+    "variant": "remove_scale",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 269,
+    "correct": 263,
+    "precision": 0.9776951672862454
+  },
+  {
+    "variant": "remove_gaussian",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 61,
+    "correct": 33,
+    "precision": 0.5409836065573771
+  },
+  {
+    "variant": "remove_gaussian",
+    "transform": "scale",
+    "value": 2,
+    "matches": 19,
+    "correct": 3,
+    "precision": 0.15789473684210525
+  },
+  {
+    "variant": "remove_gaussian",
+    "transform": "scale",
+    "value": 3,
+    "matches": 44,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "remove_gaussian",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 55,
+    "correct": 47,
+    "precision": 0.8545454545454545
+  },
+  {
+    "variant": "remove_gaussian",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 31,
+    "correct": 27,
+    "precision": 0.8709677419354839
+  },
+  {
+    "variant": "remove_gaussian",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 245,
+    "correct": 241,
+    "precision": 0.9836734693877551
+  },
+  {
+    "variant": "remove_clip",
+    "transform": "scale",
+    "value": 1.5,
+    "matches": 60,
+    "correct": 34,
+    "precision": 0.5666666666666667
+  },
+  {
+    "variant": "remove_clip",
+    "transform": "scale",
+    "value": 2,
+    "matches": 23,
+    "correct": 5,
+    "precision": 0.21739130434782608
+  },
+  {
+    "variant": "remove_clip",
+    "transform": "scale",
+    "value": 3,
+    "matches": 26,
+    "correct": 0,
+    "precision": 0.0
+  },
+  {
+    "variant": "remove_clip",
+    "transform": "rotate",
+    "value": 15,
+    "matches": 41,
+    "correct": 32,
+    "precision": 0.7804878048780488
+  },
+  {
+    "variant": "remove_clip",
+    "transform": "rotate",
+    "value": 30,
+    "matches": 27,
+    "correct": 18,
+    "precision": 0.6666666666666666
+  },
+  {
+    "variant": "remove_clip",
+    "transform": "rotate",
+    "value": 90,
+    "matches": 243,
+    "correct": 241,
+    "precision": 0.9917695473251029
+  }
+]

@@ -1,0 +1,1262 @@
+[
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 0,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 1,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 2,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 3,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 4,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 5,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 6,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 7,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 8,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 1,
+    "run": 9,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 1,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 4,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 5,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 8,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 3,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 1,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 4,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 5,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 8,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 20,
+    "tau": 10,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 0,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 1,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 2,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 3,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 4,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 5,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 6,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 7,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 8,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 1,
+    "run": 9,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 1,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 4,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 5,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 8,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 3,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 1,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 4,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 5,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 8,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 100,
+    "tau": 10,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 0,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 1,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 2,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 3,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 4,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 5,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 6,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 7,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 8,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 1,
+    "run": 9,
+    "inliers": 5
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 1,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 4,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 5,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 8,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 3,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 1,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 4,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 5,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 8,
+    "inliers": 6
+  },
+  {
+    "pair": 0,
+    "iterations": 500,
+    "tau": 10,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 0,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 1,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 2,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 3,
+    "inliers": 4
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 4,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 5,
+    "inliers": 4
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 6,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 7,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 8,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 1,
+    "run": 9,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 0,
+    "inliers": 9
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 1,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 2,
+    "inliers": 8
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 3,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 4,
+    "inliers": 9
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 5,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 6,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 7,
+    "inliers": 9
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 8,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 3,
+    "run": 9,
+    "inliers": 10
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 0,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 1,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 2,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 3,
+    "inliers": 9
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 4,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 5,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 6,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 7,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 8,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 9,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 0,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 1,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 2,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 3,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 4,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 5,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 6,
+    "inliers": 3
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 7,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 8,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 1,
+    "run": 9,
+    "inliers": 6
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 0,
+    "inliers": 10
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 1,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 2,
+    "inliers": 8
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 3,
+    "inliers": 8
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 4,
+    "inliers": 9
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 5,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 6,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 7,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 8,
+    "inliers": 9
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 3,
+    "run": 9,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 0,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 1,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 2,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 3,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 4,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 5,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 6,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 7,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 8,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 100,
+    "tau": 10,
+    "run": 9,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 0,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 1,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 2,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 3,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 4,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 5,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 6,
+    "inliers": 5
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 7,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 8,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 1,
+    "run": 9,
+    "inliers": 7
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 0,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 1,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 2,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 3,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 4,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 5,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 6,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 7,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 8,
+    "inliers": 12
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 3,
+    "run": 9,
+    "inliers": 11
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 0,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 1,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 2,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 3,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 4,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 5,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 6,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 7,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 8,
+    "inliers": 16
+  },
+  {
+    "pair": 1,
+    "iterations": 500,
+    "tau": 10,
+    "run": 9,
+    "inliers": 16
+  }
+]

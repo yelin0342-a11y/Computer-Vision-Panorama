@@ -1,0 +1,9 @@
+﻿pair,direction,interpolation,holes_in_inverse_footprint
+0,forward,nearest,806688
+0,forward,bilinear,91566
+0,inverse,nearest,0
+0,inverse,bilinear,0
+1,forward,nearest,635452
+1,forward,bilinear,28508
+1,inverse,nearest,0
+1,inverse,bilinear,0

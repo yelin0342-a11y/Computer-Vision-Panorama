@@ -1,0 +1,61 @@
+{
+  "source": "every5_official/summary.json",
+  "interval": 60,
+  "common_last_src_frame": 480,
+  "saved": [
+    {
+      "file": "frame_000.jpg",
+      "src_frame": 0,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_001.jpg",
+      "src_frame": 60,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_002.jpg",
+      "src_frame": 120,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_003.jpg",
+      "src_frame": 180,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_004.jpg",
+      "src_frame": 240,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_005.jpg",
+      "src_frame": 300,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_006.jpg",
+      "src_frame": 360,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_007.jpg",
+      "src_frame": 420,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "file": "frame_008.jpg",
+      "src_frame": 480,
+      "width": 1280,
+      "height": 720
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "reference": 0,
+    "canvas_width": 11990,
+    "canvas_height": 5692,
+    "canvas_area": 68247080,
+    "stretch_frame_0": 1.0,
+    "stretch_frame_2": 34.588610540259914,
+    "status": "unstable/oversized canvas"
+  },
+  {
+    "reference": 1,
+    "canvas_width": 3506,
+    "canvas_height": 1194,
+    "canvas_area": 4186164,
+    "stretch_frame_0": 1.817218052782365,
+    "stretch_frame_2": 1.5316042803368832,
+    "status": "success"
+  }
+]

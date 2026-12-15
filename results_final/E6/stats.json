@@ -1,0 +1,32 @@
+[
+  {
+    "band_px": 0,
+    "valid_pixels": 3016742,
+    "seam_visibility_manual": "REVIEW",
+    "ghosting_manual": "REVIEW"
+  },
+  {
+    "band_px": 10,
+    "valid_pixels": 3016742,
+    "seam_visibility_manual": "REVIEW",
+    "ghosting_manual": "REVIEW"
+  },
+  {
+    "band_px": 50,
+    "valid_pixels": 3016742,
+    "seam_visibility_manual": "REVIEW",
+    "ghosting_manual": "REVIEW"
+  },
+  {
+    "band_px": 200,
+    "valid_pixels": 3016742,
+    "seam_visibility_manual": "REVIEW",
+    "ghosting_manual": "REVIEW"
+  },
+  {
+    "band_px": "full",
+    "valid_pixels": 3016742,
+    "seam_visibility_manual": "REVIEW",
+    "ghosting_manual": "REVIEW"
+  }
+]
