@@ -1,207 +1,89 @@
-# 스마트폰 영상을 이용한 파노라마 영상 생성 및 알고리즘 비교
+# 스마트폰 영상으로 만든 계단 파노라마
 
-Computer Vision Term Project (2026-2)
+2026-2 컴퓨터비전 텀프로젝트　·　인공지능공학과 12236638 김예린
 
-## 1. 프로젝트 개요
+같은 계단에서 카메라를 제자리에서 돌린 영상과 옆으로 이동하며 찍은 영상을 비교했다. 특징점 검출부터 영상 합성까지 NumPy로 구현하고, 각 단계의 선택에 따라 정확한 매칭 수와 정합 오차가 어떻게 달라지는지 측정했다.
 
-본 프로젝트는 스마트폰으로 촬영한 영상에서 특징점을 검출하고, 프레임 간 대응 관계를 이용하여 파노라마 영상을 생성하는 것을 목표로 한다.
+![세 프레임을 가운데 장에 맞춘 파노라마](results_final/E9/set1_panorama.jpg)
 
-특징점 검출부터 영상 합성까지의 과정을 NumPy 기반으로 구현하고, 각 단계에서 사용하는 알고리즘과 파라미터에 따라 결과가 어떻게 달라지는지 비교하였다. 또한 카메라를 회전하며 촬영한 영상과 위치를 이동하며 촬영한 영상을 비교하여 Homography를 이용한 영상 합성의 한계를 확인하였다.
+[보고서 인쇄용 원고](report.html) · [전체 실험 결과](results_final) · [구현 코드](panorama_prepare/panorama.py) · [재현 검증 결과](analysis/verification.txt)
 
-## 2. 실험 데이터
+보고서 원고는 저장소를 내려받은 뒤 최상위의 `report.html`을 브라우저로 열면 그림과 표를 함께 볼 수 있다. 제출용 PDF는 별도로 제공한다.
 
-iPhone 15로 동일한 장소를 두 가지 방식으로 가로 촬영하였다. 별도의 손떨림 보정은 적용하지 않았다.
+## 주요 결과
 
-과제에서 제시한 촬영 조건은 기본 1× 렌즈 사용, 4K 또는 1080p 해상도, 30 fps, 노출 및 초점(AE/AF) 고정, 촬영 중 렌즈와 줌 변경 금지이다. Set 1은 제자리에서 초당 10° 미만의 속도로 60–80° 회전하는 방식이며, Set 2는 1 m 이내의 물체가 보이는 상태에서 옆으로 2–3 m 이동하는 방식이다.
+- 가운데 프레임에 세 장을 맞추자 예상 캔버스 면적이 68,247,080px에서 4,186,164px로 93.87% 줄었다.
+- 같은 구간을 30프레임마다 연결했을 때 독립적으로 고른 끝점 5쌍의 평균 오차가 6.02px로 가장 작았다.
+- 옆으로 이동한 영상의 첫 쌍에서는 재추정 전 후보 8개 중 7개가 같은 좌표로 연결됐다. 목적지 두 점만 남아 전체 합성이 중단됐다.
 
-실제 촬영 영상의 해상도와 프레임 수, 회전량 및 선명도는 프레임 추출 결과를 기준으로 확인하였다.
+## 실행 방법
 
-| 구분 | Set 1 | Set 2 |
-| --- | --- | --- |
-| 촬영 방식 | 제자리에서 카메라 회전 | 카메라 위치를 이동하며 촬영 |
-| 촬영 방향 | 가로 | 가로 |
-| 별도 손떨림 보정 | 미적용 | 미적용 |
-| 영상 해상도 | 1920 × 1080 | 1920 × 1080 |
-| FPS | 29.99 | 29.99 |
-| 전체 프레임 수 | 531 | 516 |
-| 영상 길이 | 약 17.7초 | 약 17.2초 |
-| 기본 실험에 사용한 프레임 수 | 3 | 4 |
-
-교수님께서 제공하신 `extract_frames.py`를 사용하여 프레임을 추출하였다. 프레임 간격 비교 실험에서는 Set 1의 0번부터 480번까지의 프레임을 사용하였다.
-
-## 3. 구현 과정
-
-본 프로젝트에서는 다음과 같은 순서로 파노라마 영상을 생성하였다.
-
-1. 영상에서 프레임 추출
-2. Harris 및 SIFT 특징점 검출
-3. SIFT Descriptor 생성
-4. Nearest Neighbor Matching 및 Ratio Test
-5. DLT 및 RANSAC을 이용한 Homography 추정
-6. Homography 연결 및 기준 프레임 설정
-7. Forward / Inverse Warping
-8. Alpha Blending 및 최종 영상 합성
-
-핵심 알고리즘은 NumPy를 기반으로 구현하였으며, 영상 입출력과 시각화에는 OpenCV와 Matplotlib을 사용하였다.
-
-## 4. 실험 구성 및 평가 지표
-
-다음과 같은 실험을 진행하였다. 각 실험의 세부 결과와 비교 이미지는 `results_final/`에 저장하였다.
-
-| 실험 | 비교 내용 | 주요 평가 지표 |
-| --- | --- | --- |
-| [E1a](results_final/E1a) | Harris와 SIFT 검출기 비교 | 대응점 수, Precision |
-| [E1b](results_final/E1b) | SIFT 개선 및 Ablation Study | 변환별 Precision |
-| [E2](results_final/E2) | Ratio Test 임계값 비교 | 매칭 수, Inlier Ratio |
-| [E3](results_final/E3) | Homography 정규화 및 재추정 | Reprojection Error |
-| [E4](results_final/E4) | RANSAC 반복 횟수 및 임계값 | Inlier Ratio, 오차, 분산 |
-| [E5](results_final/E5) | Warping 및 보간 방식 비교 | Hole 수, 결과 영상 |
-| [E6](results_final/E6) | Blending Band 크기 비교 | 경계 및 Ghosting |
-| [E7](results_final/E7_endpoint) | 프레임 추출 간격 비교 | 평균 Inlier 수, 누적 오차 |
-| [E8](results_final/E8) | 기준 프레임에 따른 결과 비교 | Canvas 면적, 영상 변형 |
-| [E9](results_final/E9) | 카메라 회전과 위치 이동 비교 | 정합 결과, 합성 실패 원인 |
-
-E3와 E7 등의 정합 오차를 평가하기 위해 영상에서 대응점을 직접 선택하였다. 선택한 좌표는 `checkpoints.json`과 `endpoint_checkpoints.json`에 저장하였다.
-
-## 5. 주요 결과 요약
-
-SIFT Descriptor 개선 실험에서는 크기와 회전 변환 6개 조건의 평균 Precision이 42.53%에서 57.09%로 향상되었다. 다만 3배 축소 조건에서는 올바른 대응점을 찾지 못하였다.
-
-Ratio Test 비교 결과, 0.6에서는 대응점이 부족하여 Homography를 추정하지 못하였고, 0.75에서는 두 프레임 쌍 모두 정합에 성공하였다. 따라서 이후 실험에서는 기본 Ratio를 0.75로 설정하였다.
-
-### 프레임 간격 비교 (E7)
-
-| 프레임 간격 | 프레임 쌍 수 | 평균 Inlier 수 | 마지막 프레임 평균 오차 (px) |
-| ---: | ---: | ---: | ---: |
-| 5 | 96 | 239.99 | 6.94 |
-| 15 | 32 | 191.66 | 7.06 |
-| 30 | 16 | 140.88 | 6.02 |
-| 60 | 8 | 78.50 | 11.54 |
-
-프레임 간격이 커질수록 평균 Inlier 수가 감소하였다. 그러나 간격이 가장 작은 경우가 항상 오차가 가장 작은 것은 아니었으며, 이번 영상에서는 30프레임 간격에서 가장 낮은 평균 오차를 보였다.
-
-![프레임 간격별 비교](results_final/E7_endpoint/comparison.png)
-
-### 기준 프레임 비교 (E8)
-
-첫 번째 프레임을 기준으로 설정했을 때 예상 Canvas 크기가 11,990 × 5,692로 증가하여 합성 크기 제한을 초과하였다. 중간 프레임을 기준으로 설정했을 때는 3,506 × 1,194로 감소하였으며, 정상적으로 합성할 수 있었다. Canvas 면적은 약 93.87% 감소하였다.
-
-### 최종 파노라마 및 합성 한계 (E9)
-
-Set 1에서는 전체 파노라마 영상을 생성할 수 있었다.
-
-![Set 1 파노라마 결과](results_final/E9/set1_panorama.jpg)
-
-반면 Set 2에서는 일부 프레임의 정합에 실패하였으며, 합성된 영상에서도 큰 변형이 나타났다. 카메라 위치가 바뀌면서 발생하는 Parallax와 반복적인 계단 구조에서의 대응점 부족이 영향을 주었을 것으로 판단하였다.
-
-Set 1의 회전량 추정값은 57.6°로 과제에서 제시한 60–80°보다 작았다. 또한 E1a 인접 프레임의 정답 판정은 수동 대응점으로 추정한 Homography를 기준으로 하였고, E7의 최종 오차는 시작 및 끝 프레임에서 선택한 5쌍의 대응점을 기준으로 계산하였다. 따라서 결과를 다른 촬영 환경에 그대로 일반화하기에는 한계가 있다.
-
-## 6. 실행 방법 및 재현 절차
-
-### 환경 설정
-
-저장소를 clone한다.
-
-```bash
-git clone https://github.com/yelin0342-a11y/Computer-Vision-Panorama.git
-cd Computer-Vision-Panorama
-```
-
-필요한 라이브러리를 설치하고 기본 동작을 확인한다.
+Python 3.12.16, CPU에서 검증했다. 저장소 최상위에서 실행한다. 영상 재추출 없이 저장된 프레임을 사용한다.
 
 ```bash
 python -m pip install -r panorama_prepare/requirements.txt
 python panorama_prepare/smoke_test.py
+python reproduce.py --experiment all
+python compare.py
 ```
 
-### 전체 실험 실행
+`compare.py`는 새로 생성한 14개 CSV의 470행을 저장된 결과와 비교한다. 수치 비교 허용 오차는 절대 1e-6, 상대 1e-9다. 실행 예외가 없더라도 특정 영상의 정합 실패는 해당 실험 통계에 남는다.
 
-추출된 프레임과 수동 대응점 파일을 포함하였으므로 다시 촬영하거나 좌표를 선택하지 않아도 실험을 실행할 수 있다. 재현한 결과는 기존 결과와 구분하기 위해 `reproduced/`에 저장한다.
+개별 실험은 한 번에 하나씩 선택한다.
 
 ```bash
-python panorama_prepare/experiments_final.py --experiment all --set1 final_data/set1 --set2 set2_frames --intervals final_data/intervals --checkpoints checkpoints.json --out reproduced
-python panorama_prepare/e7_endpoint_eval.py --intervals final_data/intervals --points endpoint_checkpoints.json --out reproduced/E7_endpoint
-python panorama_prepare/summarize_results.py reproduced
+python reproduce.py --experiment E7
 ```
 
-개별 실험을 실행하려면 `--experiment all` 대신 `--experiment E1a`, `E1b`, `E2`부터 `E9` 중 하나를 지정한다.
+`--experiment`에는 E1a, E1b, E2, E3, E4, E5, E6, E7, E8, E9 또는 all을 넣는다. 출력은 각각 `reproduced/E7/`, `reproduced/all/`처럼 구분된다. 같은 실험을 다시 실행할 때는 기존 결과를 보존하기 위해 `--out rerun2`와 같이 다른 폴더를 지정한다. 전체 재실행 비교는 `python compare.py rerun2/all`로 가능하다.
 
-기본 설정은 seed 42, 최대 특징점 수 800, Ratio 0.75, RANSAC 500회, 임계값 3px이다. 실험에 따라 해당 설정을 변경하였다.
+`python diagnostics.py`는 보고서에 사용한 E6 경계 양옆의 색 차이, E7 수동 참조의 투영 분모와 E9 재추정 전 좌표를 출력한다. [측정 결과](analysis/diagnostics.txt)
 
-E7의 최종 누적 오차는 `E7_endpoint/stats.csv`를 사용한다. 초기 수동 Homography 연결 결과인 `E7_summary`는 참조 변환이 불안정하여 최종 평가에서 제외하였다.
+## 실험별 자료
 
-### 영상에서 프레임을 다시 추출하는 경우
+| 실험 | 비교 내용 | 관찰 |
+|---|---|---|
+| [E1a](results_final/E1a/stats.csv) | Harris와 DoG | 1.5배 축소에서 각각 3개, 2개 정답. 실제 인접 쌍은 수동 H로 근사 평가 |
+| [E1b](results_final/E1b/stats.csv) | 스케일, 가우시안 가중치, 절단의 추가와 제거 | 평균 정밀도 42.53% → 57.09%, 평균 정답 수 58.50 → 57.83 |
+| [E2](results_final/E2/stats.csv) | ratio off, 0.6, 0.75, 0.9 | 0.75에서 두 쌍 평균 inlier 비율 65.77% |
+| [E3](results_final/E3/stats.csv) | 정규화와 전체 inlier 재추정 | 첫 쌍 오차 12.208 → 10.144px, 둘째 쌍 8.621 → 8.657px |
+| [E4](results_final/E4/stats.csv) | 반복 횟수 3종 × 임계값 3종 | [반복 기록 180개](results_final/E4_runs/stats.csv)로 모집단 분산 계산 |
+| [E5](results_final/E5) | 순·역방향과 두 보간법 | 역방향 유효 영역에서 두 역방향 방식의 빈 픽셀은 모두 0개 |
+| [E6](results_final/E6/observations.md) | 0, 10, 50, 200px, 전체 폭 | 경계 양옆 평균 절대차 26.23 → 5.73. 이중 윤곽은 별도로 관찰 |
+| [E7](results_final/E7_endpoint/stats.csv) | 5, 15, 30, 60프레임 | 평균 끝점 오차 6.94, 7.06, 6.02, 11.54px |
+| [E8](results_final/E8/stats.csv) | 첫 장과 가운데 장 | 첫 장은 2천만 픽셀 한도를 넘어 중단, 가운데 장은 3506×1194 |
+| [E9](results_final/E9/stats.csv) | 제자리 회전과 측방 이동 | [Set 2 두 번째 쌍](results_final/E9/set2_stitch_pair_1.jpg) · [세 번째 쌍](results_final/E9/set2_stitch_pair_2.jpg) |
+
+### E7의 오차를 읽는 방법
+
+![프레임 간격과 끝점 오차](results_final/E7_endpoint/comparison.png)
+
+[인접 쌍 기록](results_final/E7/stats.csv)은 152쌍의 매칭과 네 간격의 초기 요약을 담고 있다. [초기 참조](results_final/E7_summary/stats.csv)는 수동 H를 연쇄 적용한 가상점의 투영이 불안정했다. 최종 평가는 [0번과 480번에서 선택한 다섯 점](endpoint_checkpoints.json)을 사용해 처음에서 끝 방향으로 측정했다. [점별 예측과 실제 위치](results_final/E7_endpoint/per_point.csv)를 함께 제공한다. E7과 all 실행은 두 평가를 모두 수행한다.
+
+## 촬영 및 입력
+
+iPhone 15 기본 모델로 동일한 계단을 가로 1080p, 30fps로 촬영했다. 별도 손떨림 보정이나 후처리는 하지 않았다. 두 입력 파일은 HEVC 영상이며 평균 29.99fps다. 기본 안정화와 렌즈·줌 유지, AE/AF 잠금, 물리적 거리는 파일에서 확인하기 어려웠다.
+
+| 입력 | 길이 / 전체 | 추출한 원본 번호 | 추출 기록 |
+|---|---|---|---|
+| [Set 1](set1.mp4) | 17.70초 / 531 | 6, 224, 500 | [summary](final_data/set1/summary.json) |
+| [Set 2](KakaoTalk_20261215_111251727.mp4) | 17.20초 / 516 | 0, 228, 352, 504 | [summary](set2_frames/summary.json) |
+
+제공 스크립트의 가정 화각은 70°다. Set 1의 최대 속도는 4.77°/s, 회전 추정값은 57.6°로 과제 범위 60~80°보다 2.4° 작았다. 두 입력 모두 자동 경고는 없었다.
+
+영상에서 다시 추출하려면 별도 출력 위치를 사용한다. OpenCV 버전에 따라 선택 인덱스가 달라질 수 있어 먼저 summary를 대조한다.
 
 ```bash
-python panorama_prepare/prepare_set1.py set1.mp4 --extractor extract_frames.py --data final_data
-python extract_frames.py KakaoTalk_20261215_111251727.mp4 --set 2 --out set2_frames
+python panorama_prepare/prepare_set1.py set1.mp4 --extractor extract_frames.py --data reextracted/set1_data
+python extract_frames.py KakaoTalk_20261215_111251727.mp4 --set 2 --out reextracted/set2
 ```
 
-수동 대응점을 다시 선택할 경우 다음 명령을 실행한다. 입력 영상이나 프레임이 변경되면 기존 대응점 좌표를 그대로 사용하지 않는다.
+[수동 검증점](checkpoints.json)은 Set 1 인접 두 쌍에서 고른 10쌍과 E7의 초기 참조 40쌍이다. [5프레임 간격 공식 추출본](final_data/every5_official)에서 [E7 공통 구간](final_data/intervals)을 구성했다.
 
-```bash
-python panorama_prepare/make_point_picker.py --data final_data --out checkpoints_tool.html
-```
+## 구현과 참고 자료
 
-## 7. 파일 구성
+[panorama.py](panorama_prepare/panorama.py)의 harris, dog, describe, match, dlt, ransac, chain, warp, blend가 각 단계를 담당한다. 기본 설정은 특징점 상한 800, ratio 0.75, RANSAC 500회, τ=3px, seed 42다. E4는 42~51을 사용한다. OpenCV는 핵심 구현에서 입출력, 색 변환, 선 그리기에 사용했다. pandas와 matplotlib은 결과 정리와 그래프에 사용했다.
 
-```text
-Computer-Vision-Panorama/
-├── README.md
-├── extract_frames.py
-├── test_pairs.py
-├── set1.mp4
-├── KakaoTalk_20261215_111251727.mp4
-├── checkpoints.json
-├── endpoint_checkpoints.json
-├── final_data/
-│   ├── set1/
-│   ├── every5_official/
-│   └── intervals/
-├── set2_frames/
-├── panorama_prepare/
-│   ├── panorama.py
-│   ├── experiments_final.py
-│   ├── e7_endpoint_eval.py
-│   ├── prepare_set1.py
-│   ├── make_point_picker.py
-│   ├── smoke_test.py
-│   ├── summarize_results.py
-│   ├── test_pairs.py
-│   └── requirements.txt
-└── results_final/
-    ├── E1a/ ~ E9/
-    ├── E4_runs/
-    ├── E7_summary/
-    └── E7_endpoint/
-```
-
-각 파일의 역할은 다음과 같다.
-
-- `panorama.py`: 특징점 검출, 매칭, Homography 추정, Warping 및 Blending 구현
-- `experiments_final.py`: E1a~E9 전체 실험 코드
-- `e7_endpoint_eval.py`: E7 시작·끝 프레임 대응점 기반 추가 평가
-- `final_data/`, `set2_frames/`: 추출 프레임과 추출 정보
-- `results_final/`: 실험별 통계(CSV, JSON), 비교 그래프 및 합성 영상
-
-## 8. 실행 환경
-
-본 프로젝트는 Google Colab의 CPU 환경에서 실행하였다.
-
-사용한 주요 라이브러리는 다음과 같다.
-
-- NumPy
-- OpenCV
-- Matplotlib
-
-코드 작성 및 수정, 오류 원인 분석과 보고서 초안 작성 과정에서 ChatGPT를 활용하였다. 촬영한 영상과 직접 선택한 대응점을 사용하여 실험을 진행하였으며, AI 활용 과정 및 수정 내용은 보고서에 정리하였다.
-
-## 9. 참고문헌
-
-- D. G. Lowe, "Distinctive Image Features from Scale-Invariant Keypoints," International Journal of Computer Vision, 60, 91–110 (2004). https://doi.org/10.1023/B:VISI.0000029664.99615.94
-- 컴퓨터비전 강의자료 (Local Features, Panorama)
-- 과제 제공 코드: `extract_frames.py`, `test_pairs.py`
-
-## 10. 작성자
-
-인공지능공학과 12236638 김예린
+- 컴퓨터비전 강의자료 Local Features, Panorama 및 과제 제공 [extract_frames.py](extract_frames.py), [test_pairs.py](test_pairs.py)
+- D. G. Lowe (2004), [Distinctive Image Features from Scale-Invariant Keypoints](https://doi.org/10.1023/B:VISI.0000029664.99615.94), IJCV 60, 91–110.
+- ChatGPT를 활용한 코드 초안, 기준 수정 및 검증 과정은 보고서 10쪽에 정리했다.

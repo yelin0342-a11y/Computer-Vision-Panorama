@@ -1,0 +1,15 @@
+OK results_final/E1a/stats.csv 10
+OK results_final/E1b/stats.csv 42
+OK results_final/E2/stats.csv 8
+OK results_final/E3/stats.csv 8
+OK results_final/E4/stats.csv 18
+OK results_final/E4_runs/stats.csv 180
+OK results_final/E5/stats.csv 8
+OK results_final/E6/stats.csv 5
+OK results_final/E7/stats.csv 156
+OK results_final/E7_endpoint/per_point.csv 20
+OK results_final/E7_endpoint/stats.csv 4
+OK results_final/E7_summary/stats.csv 4
+OK results_final/E8/stats.csv 2
+OK results_final/E9/stats.csv 5
+Verified 14 tables and 470 rows

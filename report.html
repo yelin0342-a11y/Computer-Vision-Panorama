@@ -1,0 +1,222 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><title>스마트폰 영상의 파노라마 합성 | 김예린</title>
+<style>
+@page{size:A4;margin:0}*{box-sizing:border-box}body{margin:0;background:#eee;color:#1b3341;font:10.4pt/1.65 'Noto Sans CJK KR',sans-serif;word-break:keep-all;letter-spacing:-.025em;-webkit-print-color-adjust:exact}section{width:210mm;height:296.8mm;background:white;margin:0 auto;position:relative;break-after:page;padding:13mm 16mm}section:last-of-type{break-after:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;color:#546b77;letter-spacing:.04em;font-size:8.4pt}header{border-bottom:2px solid #164455;padding-bottom:7px}footer{position:absolute;bottom:10mm;left:16mm;right:16mm;border-top:1px solid #aec4c7;padding-top:5px}
+h1,h2,p,figure{margin:0}h1{font-size:21pt;line-height:1.4;letter-spacing:-.055em;margin:15px 0 9px;color:#123448}h2{font-size:12.7pt;color:#086e70;margin:15px 0 4px}p{margin:6px 0}b,a{color:#006965}small,figcaption{display:block;font-size:8.7pt;line-height:1.55;color:#405d6b}figcaption{margin:5px 0 10px}aside{background:#edf6f4;padding:9px 13px;border-left:3px solid #16847b;margin:9px 0 12px;font-size:10pt}
+table{width:100%;border-collapse:collapse;text-align:center;font-size:9.5pt;margin:9px 0 7px;line-height:1.45;font-variant-numeric:tabular-nums}td,th{padding:5px 4px;border-bottom:1px solid #cedddd}th{background:#183f51;color:white;font-weight:500}td:first-child{text-align:left;padding-left:9px;font-weight:500}tr:nth-child(odd){background:#f3f7f8}tr.sel{background:#dbf0eb;color:#075c59;font-weight:700}img,svg{width:100%;display:block}.grid{display:flex;gap:9px;align-items:center;margin:9px 0 3px}.grid>div{flex:1;min-width:0;text-align:center;font-size:8.5pt;color:#3e5d69}.tight td{padding:4px;font-size:9pt}.left td{text-align:left;padding:6px 8px}.left td:first-child{white-space:nowrap}code{font:9pt monospace}a{text-decoration:underline}svg text{font-family:'Noto Sans CJK KR';letter-spacing:0}
+section:nth-of-type(2) p,section:nth-of-type(5) p,section:nth-of-type(7) p,section:nth-of-type(8) p{line-height:1.52}section:nth-of-type(5) td{padding:3px}section:nth-of-type(8) img{width:90%;margin:auto}section:nth-of-type(2) .grid,section:nth-of-type(5) .grid,section:nth-of-type(7) .grid{width:94%;margin:8px auto 4px}
+</style>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>TERM PROJECT　 /　 OVERVIEW</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>01　 /　 10</b></footer><main><h1>스마트폰 영상의 파노라마 합성</h1>
+<p>인공지능공학과 12236638 김예린　·　2026년 12월 16일</p>
+<img src="results_final/E9/set1_panorama.jpg">
+<figcaption>그림 1　계단을 제자리에서 촬영한 Set 1의 합성 결과. 가운데 프레임을 기준으로 세 장을 연결했다.</figcaption>
+<p>계단을 촬영한 영상에서 반복되는 계단 모서리와 난간이 얼마나 잘 이어지는지 살펴봤다. 같은 장소에서 카메라를 회전할 때와 옆으로 이동할 때를 비교하고, 각 단계의 선택이 대응점 수와 위치 오차에 어떤 차이를 만드는지 측정했다.</p>
+<h2>촬영과 프레임 추출</h2>
+<table class="">
+<tr><th>항목</th><th>Set 1 · 제자리 회전</th><th>Set 2 · 옆으로 이동</th></tr>
+<tr><td>기종 및 입력</td><td>iPhone 15 · 가로 1920×1080</td><td>iPhone 15 · 가로 1920×1080</td></tr>
+<tr><td>평균 FPS / 길이</td><td>29.99 / 17.70초</td><td>29.99 / 17.20초</td></tr>
+<tr><td>선명한 프레임 / 전체</td><td>531 / 531</td><td>505 / 516</td></tr>
+<tr><td>선택된 원본 번호</td><td>6, 224, 500</td><td>0, 228, 352, 504</td></tr>
+<tr><td>회전량 / 최대 속도</td><td>57.6° / 4.77°·s⁻¹</td><td>회전 검사 제외</td></tr>
+</table>
+<p>제공된 extract_frames.py에서 목표 중첩률을 60%로 두고 1280×720 프레임을 추출했다. 수평 화각 70°를 가정한 Set 1의 회전 추정값은 과제 범위(60~80°)보다 2.4° 작았다. 두 영상 모두 추출 경고는 없었다.</p>
+<figcaption>iPhone 15 기본 모델로 1080p·30fps를 설정했다. 별도 손떨림 보정과 후처리는 하지 않았다. 기본 안정화 여부, 1× 렌즈·줌 유지, AE/AF 잠금과 이동 거리 및 물체와의 거리는 입력 파일만으로 확인하기 어려웠다.</figcaption>
+<h2>파노라마를 만드는 과정</h2>
+<p>Harris와 DoG로 특징점을 찾고 128차원 기술자를 비교했다. 인접 프레임마다 RANSAC으로 H를 구해 기준 좌표계로 연결한 뒤, 역방향 보간으로 영상을 옮기고 겹친 영역을 선형으로 섞었다.</p>
+<figcaption>기본값　특징점 최대 800개 · ratio 0.75 · RANSAC 500회 · 허용 오차 3px · seed 42</figcaption>
+<aside><b>주요 결과　</b>가운데 장을 기준으로 캔버스 면적을 93.87% 줄였다. 간격 실험에서는 30프레임마다 연결했을 때 끝점 오차가 6.02px로 가장 작았다. 옆으로 이동한 Set 2에서는 첫 쌍의 대응점이 두 곳에 몰려 전체 합성이 중단됐다.</aside>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E1a　 /　 DETECTION</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>02　 /　 10</b></footer><main><h1>검출 스케일과 정확한 매칭 수</h1>
+<aside><b>예측　</b>여러 크기에서 특징점을 찾는 DoG가 고정 스케일의 Harris보다 축소된 영상에서 같은 지점을 더 많이 찾을 것으로 예상했다.</aside>
+<div class="grid"><div><img src="final_data/set1/frame_000.jpg">프레임 0　·　원본 6</div><div><img src="final_data/set1/frame_001.jpg">프레임 1　·　원본 224</div><div><img src="final_data/set1/frame_002.jpg">프레임 2　·　원본 500</div></div>
+<figcaption>그림 2　Set 1의 세 프레임. 계단의 모서리가 반복되고 흰 벽에서는 눈에 띄는 특징점이 적다.</figcaption>
+<h2>검출기만 바꾼 비교</h2>
+<p>Harris는 기울기의 2차 모멘트 행렬로 응답을 구한 뒤 5×5 이웃에서 극댓값을 골랐다. DoG는 세 옥타브에서 각각 가우시안 영상 6장의 차분을 구했다. 응답의 절댓값이 0.006을 넘고 주변 26개 값보다 크거나 작은 점을 남겼다. 두 검출기 모두 같은 고정 크기 기술자를 사용했다.</p>
+<table class="">
+<tr><th>축소 배율</th><th>Harris 정답 / 전체</th><th>정밀도</th><th>DoG 정답 / 전체</th><th>정밀도</th></tr>
+<tr><td>1.5배</td><td>3 / 6</td><td>50.0%</td><td>2 / 20</td><td>10.0%</td></tr>
+<tr><td>2배</td><td>2 / 4</td><td>50.0%</td><td>0 / 14</td><td>0.0%</td></tr>
+<tr><td>3배</td><td>0 / 2</td><td>0.0%</td><td>0 / 35</td><td>0.0%</td></tr>
+</table>
+<svg viewBox="0 0 660 137"><rect width="660" height="137" fill="#f5f8f9"/><rect x="24" y="11" height="10" width="10" fill="#187e79"/><text x="40" y="21" font-size="12">Harris 정답 수</text><rect x="169" y="11" height="10" width="10" fill="#c86a37"/><text x="185" y="21" font-size="12">DoG 정답 수</text><text x="123.33333333333333" y="129" font-size="12" text-anchor="middle">1.5배 축소</text><rect x="88.83333333333333" y="51.0" width="26" height="57.0" fill="#187e79"/><text x="101.83333333333333" y="46.0" font-size="11" text-anchor="middle">3</text><rect x="131.83333333333331" y="70.0" width="26" height="38.0" fill="#c86a37"/><text x="144.83333333333331" y="65.0" font-size="11" text-anchor="middle">2</text><text x="330.0" y="129" font-size="12" text-anchor="middle">2배 축소</text><rect x="295.5" y="70.0" width="26" height="38.0" fill="#187e79"/><text x="308.5" y="65.0" font-size="11" text-anchor="middle">2</text><rect x="338.5" y="108.0" width="26" height="0.0" fill="#c86a37"/><text x="351.5" y="103.0" font-size="11" text-anchor="middle">0</text><text x="536.6666666666666" y="129" font-size="12" text-anchor="middle">3배 축소</text><rect x="502.16666666666663" y="108.0" width="26" height="0.0" fill="#187e79"/><text x="515.1666666666666" y="103.0" font-size="11" text-anchor="middle">0</text><rect x="545.1666666666666" y="108.0" width="26" height="0.0" fill="#c86a37"/><text x="558.1666666666666" y="103.0" font-size="11" text-anchor="middle">0</text></svg>
+<figcaption>그림 3　첫 프레임을 축소한 사본에서 test_pairs.py의 변환 행렬로 정답 위치를 구했다. 판정 기준은 2px이다.</figcaption>
+<h2>실제 인접 프레임에서는 어떻게 달랐을까?</h2>
+<table class="">
+<tr><th>프레임 쌍</th><th>Harris 기준 내 / 전체</th><th>DoG 기준 내 / 전체</th></tr>
+<tr><td>0 → 1</td><td>1 / 49</td><td>0 / 12</td></tr>
+<tr><td>1 → 2</td><td>3 / 54</td><td>3 / 24</td></tr>
+</table>
+<p>실제 영상은 정확한 변환을 알 수 없어 각 쌍에서 직접 고른 5점으로 H를 구하고, 그 위치에서 2px 안에 들어온 매칭을 셌다. 수동점의 위치 오차도 포함되므로 축소 실험과 구분했다.</p>
+<aside>1.5배 축소에서 DoG가 찾은 매칭은 20개였지만 정답은 2개였다. 검출 위치가 맞더라도 고정된 창이 서로 다른 범위를 담을 수 있어 다음 실험에서는 기술자의 표본 간격을 바꿨다.</aside>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E1b　 /　 DESCRIPTION</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>03　 /　 10</b></footer><main><h1>SIFT 기술자의 개선과 제거 실험</h1>
+<aside><b>예측　</b>검출 스케일을 반영하면 축소에, 중심 가중치를 주거나 큰 기울기의 영향을 줄이면 일부 강한 경계가 있는 장면에 유리할 것으로 예상했다.</aside>
+<p>기본 기술자는 36개 방향 구간에서 기울기 크기의 합이 가장 큰 방향을 찾는다. 그 방향으로 돌린 16×16 창을 4×4개 셀로 나누고 각 셀에서 8개 방향의 히스토그램을 구해 128차원 벡터를 단위 길이로 정규화했다.</p>
+<h2>첫 프레임의 축소·회전 사본에서 측정한 결과</h2>
+<table class="tight">
+<tr><th>구성</th><th>1.5배</th><th>2배</th><th>3배</th><th>15°</th><th>30°</th><th>90°</th><th>평균 P</th></tr>
+<tr><td>기본</td><td>2 / 10.0</td><td>0 / 0.0</td><td>0 / 0.0</td><td>58 / 80.6</td><td>28 / 68.3</td><td>263 / 96.3</td><td>42.53</td></tr>
+<tr><td>+ 스케일</td><td>34 / 64.2</td><td>5 / 20.8</td><td>0 / 0.0</td><td>39 / 86.7</td><td>23 / 53.5</td><td>241 / 98.8</td><td>53.98</td></tr>
+<tr><td>+ 가우시안</td><td>34 / 56.7</td><td>5 / 21.7</td><td>0 / 0.0</td><td>32 / 78.0</td><td>18 / 66.7</td><td>241 / 99.2</td><td>53.72</td></tr>
+<tr class="sel"><td>+ 절단 (전체)</td><td>31 / 54.4</td><td>4 / 17.4</td><td>0 / 0.0</td><td>45 / 84.9</td><td>26 / 86.7</td><td>241 / 99.2</td><td>57.09</td></tr>
+<tr><td>− 스케일</td><td>1 / 7.1</td><td>0 / 0.0</td><td>0 / 0.0</td><td>66 / 82.5</td><td>31 / 83.8</td><td>263 / 97.8</td><td>45.20</td></tr>
+<tr><td>− 가우시안</td><td>33 / 54.1</td><td>3 / 15.8</td><td>0 / 0.0</td><td>47 / 85.5</td><td>27 / 87.1</td><td>241 / 98.4</td><td>56.80</td></tr>
+<tr><td>− 절단</td><td>34 / 56.7</td><td>5 / 21.7</td><td>0 / 0.0</td><td>32 / 78.0</td><td>18 / 66.7</td><td>241 / 99.2</td><td>53.72</td></tr>
+</table>
+<figcaption>각 칸은 정답 수 / 정밀도(%)이다. 평균 P는 여섯 조건의 정밀도를 동일한 비중으로 평균했다. 아래 세 행은 전체 구성에서 해당 요소만 뺀 결과다.</figcaption>
+<svg viewBox="0 0 660 155"><rect width="660" height="155" fill="#f5f8f9"/><rect x="24" y="11" height="10" width="10" fill="#187e79"/><text x="40" y="21" font-size="12">평균 정밀도 (%)</text><text x="64.28571428571428" y="147" font-size="12" text-anchor="middle">기본</text><rect x="51.28571428571428" y="70.12769311613243" width="26" height="55.872306883867566" fill="#187e79"/><text x="64.28571428571428" y="65.12769311613243" font-size="11" text-anchor="middle">42.53</text><text x="152.85714285714286" y="147" font-size="12" text-anchor="middle">스케일 추가</text><rect x="139.85714285714286" y="55.085654230162916" width="26" height="70.91434576983708" fill="#187e79"/><text x="152.85714285714286" y="50.085654230162916" font-size="11" text-anchor="middle">53.98</text><text x="241.42857142857142" y="147" font-size="12" text-anchor="middle">가중치 추가</text><rect x="228.42857142857142" y="55.427220178665266" width="26" height="70.57277982133473" fill="#187e79"/><text x="241.42857142857142" y="50.427220178665266" font-size="11" text-anchor="middle">53.72</text><text x="330.0" y="147" font-size="12" text-anchor="middle">전체</text><rect x="317.0" y="51.0" width="26" height="75.0" fill="#187e79"/><text x="330.0" y="46.0" font-size="11" text-anchor="middle">57.09</text><text x="418.57142857142856" y="147" font-size="12" text-anchor="middle">스케일 제외</text><rect x="405.57142857142856" y="66.62007356805044" width="26" height="59.379926431949556" fill="#187e79"/><text x="418.57142857142856" y="61.620073568050444" font-size="11" text-anchor="middle">45.2</text><text x="507.1428571428571" y="147" font-size="12" text-anchor="middle">가중치 제외</text><rect x="494.1428571428571" y="51.3809774040988" width="26" height="74.6190225959012" fill="#187e79"/><text x="507.1428571428571" y="46.3809774040988" font-size="11" text-anchor="middle">56.8</text><text x="595.7142857142857" y="147" font-size="12" text-anchor="middle">절단 제외</text><rect x="582.7142857142857" y="55.427220178665266" width="26" height="70.57277982133473" fill="#187e79"/><text x="595.7142857142857" y="50.427220178665266" font-size="11" text-anchor="middle">53.72</text></svg>
+<figcaption>그림 4　개선 요소를 순서대로 더한 뒤 하나씩 제거했을 때의 평균 정밀도.</figcaption>
+<h2>축소와 회전에서 효과가 달랐던 이유</h2>
+<p><b>스케일.</b> 검출 스케일에 맞춰 표본 간격을 늘리자 1.5배 축소 정답은 2개에서 34개로 늘었다. 반면 90° 회전은 기본 구성에서도 263개를 맞혔다. 크기가 바뀌지 않은 경우 더 넓은 범위를 담는 것이 항상 유리하지는 않았다.</p>
+<p><b>가우시안 가중치.</b> 주변부의 영향을 줄이려고 중심에서 멀수록 작은 가중치를 줬다. 15°에서 정답이 39개에서 32개로 줄었고 평균 정밀도도 53.98%에서 53.72%로 낮아졌다.</p>
+<p><b>절단.</b> 특정 방향이 과도하게 커지는 것을 줄이려고 각 성분을 0.2로 제한하고 다시 정규화했다. 30°에서 정답은 18개에서 26개로 늘었다. 전체 구성의 평균 정밀도는 기본보다 14.56%p 높았지만 평균 정답 수는 58.50개에서 57.83개로 줄었고 3배 축소는 모두 0개였다.</p>
+<figcaption>구현 참고　Lowe (2004). 이 실험의 스케일 적용은 원영상에서 기술자의 표본 간격을 조절하는 방식이다.</figcaption>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E2 · E3　 /　 MATCHING & HOMOGRAPHY</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>04　 /　 10</b></footer><main><h1>좋은 매칭과 정확한 변환의 차이</h1>
+<h2>E2　최근접 거리 비율과 RANSAC</h2>
+<aside><b>예측　</b>가장 가까운 두 기술자의 거리가 비슷하면 대응이 모호하다. 거리 비율 기준을 낮추면 이런 매칭이 줄지만 H를 계산할 네 쌍을 남기지 못할 수도 있다.</aside>
+<table class="">
+<tr><th>ratio</th><th>매칭 수</th><th>inlier 수</th><th>inlier 비율 (%)</th><th>최고 모델 회차</th><th>99% 필요 횟수</th></tr>
+<tr><td>off</td><td>721 / 728</td><td>22 / 24</td><td>3.05 / 3.30</td><td>413 / 427</td><td>5,312,462 / 3,898,756</td></tr>
+<tr><td>0.60</td><td>3 / 0</td><td>추정 불가</td><td>—</td><td>—</td><td>—</td></tr>
+<tr class="sel"><td>0.75</td><td>7 / 24</td><td>6 / 11</td><td>85.71 / 45.83</td><td>288 / 163</td><td>6 / 103</td></tr>
+<tr><td>0.90</td><td>63 / 136</td><td>17 / 22</td><td>26.98 / 16.18</td><td>212 / 485</td><td>867 / 6,723</td></tr>
+</table>
+<figcaption>각 칸은 0→1 / 1→2 순서이다. 두 거리의 제곱을 비교할 때는 ratio도 제곱했다.</figcaption>
+<svg viewBox="0 0 660 135"><rect width="660" height="135" fill="#f5f8f9"/><rect x="24" y="11" height="10" width="10" fill="#187e79"/><text x="40" y="21" font-size="12">0→1 (%)</text><rect x="169" y="11" height="10" width="10" fill="#c86a37"/><text x="185" y="21" font-size="12">1→2 (%)</text><text x="123.33333333333333" y="127" font-size="12" text-anchor="middle">off</text><rect x="88.83333333333333" y="104.04281880760705" width="26" height="1.9571811923929516" fill="#187e79"/><text x="101.83333333333333" y="99.04281880760705" font-size="11" text-anchor="middle">3.05</text><rect x="131.83333333333331" y="103.88239411970599" width="26" height="2.1176058802940076" fill="#c86a37"/><text x="144.83333333333331" y="98.88239411970599" font-size="11" text-anchor="middle">3.3</text><text x="330.0" y="127" font-size="12" text-anchor="middle">0.75</text><rect x="295.5" y="51.0" width="26" height="55.0" fill="#187e79"/><text x="308.5" y="46.0" font-size="11" text-anchor="middle">85.71</text><rect x="338.5" y="76.59094621397736" width="26" height="29.40905378602264" fill="#c86a37"/><text x="351.5" y="71.59094621397736" font-size="11" text-anchor="middle">45.83</text><text x="536.6666666666666" y="127" font-size="12" text-anchor="middle">0.90</text><rect x="502.16666666666663" y="88.68696768171742" width="26" height="17.31303231828258" fill="#187e79"/><text x="515.1666666666666" y="83.68696768171742" font-size="11" text-anchor="middle">26.98</text><rect x="545.1666666666666" y="95.61731419904328" width="26" height="10.382685800956722" fill="#c86a37"/><text x="558.1666666666666" y="90.61731419904328" font-size="11" text-anchor="middle">16.18</text></svg>
+<figcaption>그림 5　H를 구할 수 있었던 조건의 inlier 비율. 0.60은 두 쌍 모두 대응점이 네 개 미만이었다.</figcaption>
+<p>0.75에서 두 쌍의 평균 inlier 비율이 65.77%로 가장 높았다. 네 점이 모두 inlier일 확률을 w⁴로 근사하면 99% 신뢰도에 필요한 횟수는 ⌈log(0.01) / log(1−w⁴)⌉이다. 실제로는 500회 반복했다. 첫 쌍의 이론값 6회는 좋은 표본을 한 번 뽑을 기준이므로 최고 모델을 얻은 288회와 다르다.</p>
+<h2>E3　좌표 정규화와 전체 inlier 재추정</h2>
+<p>좌표 정규화로 행렬의 열 간 크기 차이를 줄이고, 전체 inlier로 다시 적합하면 네 점의 위치 오차에 덜 민감해지는지 확인했다. 좌표의 평균을 원점으로 옮기고 원점까지의 평균 거리를 √2로 맞춘 뒤 DLT를 풀었다. 평가에는 자동 매칭과 별도로 고른 각 쌍의 다섯 점을 사용했다.</p>
+<table class="">
+<tr><th>좌표 정규화</th><th>적합에 사용한 점</th><th>0→1 (px)</th><th>1→2 (px)</th><th>평균 (px)</th></tr>
+<tr><td>미적용</td><td>4점</td><td>12.208</td><td>8.621</td><td>10.414</td></tr>
+<tr><td>미적용</td><td>전체 inlier</td><td>11.154</td><td>8.614</td><td>9.884</td></tr>
+<tr><td>적용</td><td>4점</td><td>12.208</td><td>8.621</td><td>10.414</td></tr>
+<tr class="sel"><td>적용</td><td>전체 inlier</td><td>10.144</td><td>8.657</td><td>9.400</td></tr>
+</table>
+<p>네 점만 사용하면 정규화에 따른 차이가 작았다. 정규화 후 재추정하자 첫 쌍은 2.064px 개선됐지만 둘째 쌍은 0.036px 악화됐다. 재추정에 쓰인 점이 수동점 주변의 구조를 고르게 대표하는지도 중요하다.</p>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E3 · E4　 /　 MODEL EVALUATION</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>05　 /　 10</b></footer><main><h1>수동 검증점과 반복 추정의 안정성</h1>
+<div class="grid"><div><svg viewBox="0 0 1280 720"><image href="final_data/set1/frame_000.jpg" width="1280" height="720"/><circle cx="391" cy="267" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="353" y="255" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">1</text><circle cx="596" cy="440" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="558" y="428" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">2</text><circle cx="347" cy="492" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="309" y="480" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">3</text><circle cx="320" cy="188" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="282" y="176" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">4</text><circle cx="217" cy="369" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="179" y="357" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">5</text></svg>프레임 0</div><div><svg viewBox="0 0 1280 720"><image href="final_data/set1/frame_001.jpg" width="1280" height="720"/><circle cx="914" cy="282" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="876" y="270" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">1</text><circle cx="1111" cy="464" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="1073" y="452" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">2</text><circle cx="843" cy="488" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="805" y="476" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">3</text><circle cx="839" cy="192" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="801" y="180" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">4</text><circle cx="729" cy="377" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="691" y="365" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">5</text></svg>프레임 1</div></div>
+<figcaption>그림 6　E3의 0→1 수동 대응점. 같은 번호끼리 짝지은 뒤 첫 좌표를 H로 옮겨 두 번째 좌표까지의 유클리드 거리를 평균했다. 나머지 쌍도 같은 방법으로 평가했다.</figcaption>
+<h2>E4　반복 횟수와 허용 오차의 영향</h2>
+<aside><b>예측　</b>더 많이 반복할수록 좋은 네 점을 뽑을 기회가 늘어난다. 허용 오차 τ를 크게 하면 더 많은 점이 남지만 잘못된 대응도 함께 포함될 수 있다.</aside>
+<table class="tight">
+<tr><th>반복 횟수</th><th>τ (px)</th><th>0→1 평균</th><th>0→1 분산</th><th>1→2 평균</th><th>1→2 분산</th></tr>
+<tr><td>20</td><td>1</td><td>5.00</td><td>0.00</td><td>5.60</td><td>1.04</td></tr>
+<tr><td>20</td><td>3</td><td>5.90</td><td>0.09</td><td>8.40</td><td>4.24</td></tr>
+<tr><td>20</td><td>10</td><td>6.00</td><td>0.00</td><td>14.40</td><td>5.24</td></tr>
+<tr><td>100</td><td>1</td><td>5.00</td><td>0.00</td><td>6.10</td><td>1.49</td></tr>
+<tr><td>100</td><td>3</td><td>6.00</td><td>0.00</td><td>9.90</td><td>1.49</td></tr>
+<tr><td>100</td><td>10</td><td>6.00</td><td>0.00</td><td>15.60</td><td>0.24</td></tr>
+<tr><td>500</td><td>1</td><td>5.00</td><td>0.00</td><td>6.40</td><td>0.84</td></tr>
+<tr class="sel"><td>500</td><td>3</td><td>6.00</td><td>0.00</td><td>11.10</td><td>0.09</td></tr>
+<tr><td>500</td><td>10</td><td>6.00</td><td>0.00</td><td>15.90</td><td>0.09</td></tr>
+</table>
+<figcaption>2쌍 × 9조건 × 10회 = 180회. 각 조건에서 seed 42~51을 사용했고 inlier 수의 모집단 분산을 계산했다.</figcaption>
+<svg viewBox="0 0 660 150"><rect width="660" height="150" fill="#f5f8f9"/><rect x="24" y="11" height="10" width="10" fill="#187e79"/><text x="40" y="21" font-size="12">τ = 1px</text><rect x="169" y="11" height="10" width="10" fill="#c86a37"/><text x="185" y="21" font-size="12">τ = 3px</text><rect x="314" y="11" height="10" width="10" fill="#294963"/><text x="330" y="21" font-size="12">τ = 10px</text><text x="123.33333333333333" y="142" font-size="12" text-anchor="middle">20회</text><rect x="67.33333333333333" y="96.34591194968553" width="26" height="24.65408805031447" fill="#187e79"/><text x="80.33333333333333" y="91.34591194968553" font-size="11" text-anchor="middle">5.6</text><rect x="110.33333333333333" y="84.01886792452831" width="26" height="36.98113207547169" fill="#c86a37"/><text x="123.33333333333333" y="79.01886792452831" font-size="11" text-anchor="middle">8.4</text><rect x="153.33333333333331" y="57.60377358490566" width="26" height="63.39622641509434" fill="#294963"/><text x="166.33333333333331" y="52.60377358490566" font-size="11" text-anchor="middle">14.4</text><text x="330.0" y="142" font-size="12" text-anchor="middle">100회</text><rect x="274.0" y="94.14465408805032" width="26" height="26.855345911949684" fill="#187e79"/><text x="287.0" y="89.14465408805032" font-size="11" text-anchor="middle">6.1</text><rect x="317.0" y="77.41509433962264" width="26" height="43.58490566037736" fill="#c86a37"/><text x="330.0" y="72.41509433962264" font-size="11" text-anchor="middle">9.9</text><rect x="360.0" y="52.32075471698113" width="26" height="68.67924528301887" fill="#294963"/><text x="373.0" y="47.32075471698113" font-size="11" text-anchor="middle">15.6</text><text x="536.6666666666666" y="142" font-size="12" text-anchor="middle">500회</text><rect x="480.66666666666663" y="92.82389937106919" width="26" height="28.17610062893081" fill="#187e79"/><text x="493.66666666666663" y="87.82389937106919" font-size="11" text-anchor="middle">6.4</text><rect x="523.6666666666666" y="72.13207547169812" width="26" height="48.867924528301884" fill="#c86a37"/><text x="536.6666666666666" y="67.13207547169812" font-size="11" text-anchor="middle">11.1</text><rect x="566.6666666666666" y="51.0" width="26" height="70.0" fill="#294963"/><text x="579.6666666666666" y="46.0" font-size="11" text-anchor="middle">15.9</text></svg>
+<figcaption>그림 7　두 번째 쌍에서 반복 횟수별 평균 inlier 수를 비교했다.</figcaption>
+<p>τ=3px일 때 첫 쌍은 100회부터 평균 6개로 같았다. 둘째 쌍은 20회에서 500회로 늘리자 평균이 8.4개에서 11.1개로 늘고 분산은 4.24에서 0.09로 줄었다. 두 쌍에 공통으로 쓸 설정으로 500회와 3px을 선택했다. 10px에서는 판정 범위 자체가 넓어져 inlier 수만으로 정확도를 비교하기 어렵다.</p>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E5 · E6　 /　 WARPING & BLENDING</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>06　 /　 10</b></footer><main><h1>빈 픽셀과 겹침 경계의 비교</h1>
+<h2>E5　좌표를 옮기는 방향</h2>
+<aside><b>예측　</b>원본 픽셀을 앞으로 보낼 때 확대된 영역에 빈칸이 생기고, 출력 위치에서 원본을 찾으면 이 빈칸을 줄일 수 있을 것으로 예상했다.</aside>
+<div class="grid"><div><svg viewBox="590 480 410 240"><image href="results_final/E5/forward_nearest.jpg" width="2499" height="1194"/></svg>순방향 · 최근접</div><div><svg viewBox="590 480 410 240"><image href="results_final/E5/forward_bilinear.jpg" width="2499" height="1194"/></svg>순방향 · 양선형</div><div><svg viewBox="590 480 410 240"><image href="results_final/E5/inverse_nearest.jpg" width="2499" height="1194"/></svg>역방향 · 최근접</div><div><svg viewBox="590 480 410 240"><image href="results_final/E5/inverse_bilinear.jpg" width="2499" height="1194"/></svg>역방향 · 양선형</div></div>
+<figcaption>그림 8　첫 쌍의 같은 위치를 확대했다. 순방향 양선형은 주변 네 좌표에 가중치를 나누어 누적했다.</figcaption>
+<table class="">
+<tr><th>빈 픽셀 수</th><th>순방향 최근접</th><th>순방향 양선형</th><th>역방향 최근접</th><th>역방향 양선형</th></tr>
+<tr><td>0 → 1</td><td>806,688</td><td>91,566</td><td>0</td><td>0</td></tr>
+<tr><td>1 → 2</td><td>635,452</td><td>28,508</td><td>0</td><td>0</td></tr>
+</table>
+<p>역방향 양선형으로 원본을 읽을 수 있는 영역 안에서만 빈칸을 셌다. 두 역방향 방식은 같은 좌표 범위를 검사하므로 모두 0이었다. 최종 합성에는 소수점 좌표에서 주변 색을 반영하는 역방향 양선형을 썼다.</p>
+<h2>E6　난간을 지나는 경계에서의 밝기 변화</h2>
+<aside><b>예측　</b>좁은 폭에서는 경계가 눈에 띄고 넓은 폭에서는 어긋난 부분이 이중으로 보일 수 있다고 예상했다.</aside>
+<div class="grid"><div><svg viewBox="1270 400 180 240"><image href="results_final/E6/0.jpg" width="3506" height="1194"/></svg>0px</div><div><svg viewBox="1270 400 180 240"><image href="results_final/E6/10.jpg" width="3506" height="1194"/></svg>10px</div><div><svg viewBox="1270 400 180 240"><image href="results_final/E6/50.jpg" width="3506" height="1194"/></svg>50px</div><div><svg viewBox="1270 400 180 240"><image href="results_final/E6/200.jpg" width="3506" height="1194"/></svg>200px</div><div><svg viewBox="1270 400 180 240"><image href="results_final/E6/full.jpg" width="3506" height="1194"/></svg>full</div></div>
+<figcaption>그림 9　두 번째 겹침 구간의 중심 x=1360.5 주변. 0px에서는 파란 테이프 끝 부근에서 계단의 밝기가 갑자기 바뀐다.</figcaption>
+<table class="">
+<tr><th>혼합 폭</th><th>0px</th><th>10px</th><th>50px</th><th>200px</th><th>전체</th></tr>
+<tr><td>경계 양옆 평균 절대차</td><td>26.23</td><td>6.48</td><td>5.82</td><td>5.84</td><td>5.73</td></tr>
+</table>
+<p>겹침 중심을 기준으로 α를 1에서 0까지 선형으로 줄였다. 저장한 영상에서 y=400~679의 두 열(x=1360, 1361)을 골라 채널별 절대차를 평균했다. 10px부터 차이가 크게 줄었고 50px 이상은 서로 비슷했다. 전체 폭에서 난간이 조금 흐려졌지만 뚜렷한 이중 윤곽은 구분하기 어려웠다.</p>
+<figcaption>이 값은 질감과 JPEG 압축의 영향도 받는 국소 지표다. 이중 윤곽은 확대 영상으로 따로 살폈다.</figcaption>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E7　 /　 FRAME INTERVAL</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>07　 /　 10</b></footer><main><h1>프레임 간격에 따른 누적 오차</h1>
+<aside><b>예측　</b>간격이 좁으면 인접 영상이 많이 겹쳐 매칭하기 쉽지만, 연결 횟수가 늘어 마지막 좌표의 오차가 커질 수 있다. 간격이 지나치게 넓으면 공통 특징점이 줄어들 것으로 예상했다.</aside>
+<p>원본 0번부터 480번까지 같은 구간을 사용했다. 첫 프레임에서 고른 다섯 점을 각 인접 H로 차례로 옮기고 마지막 프레임에서 직접 표시한 좌표까지의 거리를 측정했다. Set 1의 기본 세 장을 합성한 실험과는 사용한 프레임이 다르다.</p>
+<table class="">
+<tr><th>간격</th><th>연결 쌍</th><th>실패</th><th>쌍당 평균 inlier</th><th>끝점 평균 (px)</th><th>끝점 최대 (px)</th></tr>
+<tr><td>5</td><td>96</td><td>0</td><td>239.99</td><td>6.94</td><td>15.01</td></tr>
+<tr><td>15</td><td>32</td><td>0</td><td>191.66</td><td>7.06</td><td>14.82</td></tr>
+<tr class="sel"><td>30</td><td>16</td><td>0</td><td>140.88</td><td>6.02</td><td>9.89</td></tr>
+<tr><td>60</td><td>8</td><td>0</td><td>78.50</td><td>11.54</td><td>20.06</td></tr>
+</table>
+<img style="width:78%;margin:auto" src="results_final/E7_endpoint/comparison.png">
+<figcaption>그림 10　프레임 간격을 늘리면 쌍당 inlier는 계속 감소했지만 끝점 오차는 30에서 가장 작았다.</figcaption>
+<div class="grid"><div><svg viewBox="0 0 1280 720"><image href="final_data/intervals/60/frame_000.jpg" width="1280" height="720"/><circle cx="209" cy="383" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="171" y="371" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">1</text><circle cx="138" cy="340" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="100" y="328" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">2</text><circle cx="75" cy="288" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="37" y="276" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">3</text><circle cx="170" cy="150" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="132" y="138" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">4</text><circle cx="253" cy="644" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="215" y="632" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">5</text></svg>원본 0번</div><div><svg viewBox="0 0 1280 720"><image href="final_data/intervals/60/frame_008.jpg" width="1280" height="720"/><circle cx="1269" cy="415" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="1231" y="403" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">1</text><circle cx="1198" cy="355" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="1160" y="343" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">2</text><circle cx="1151" cy="296" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="1113" y="284" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">3</text><circle cx="1265" cy="166" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="1227" y="154" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">4</text><circle cx="1273" cy="691" r="12" fill="#ffca40" stroke="#122531" stroke-width="5"/><text x="1235" y="679" stroke="white" stroke-width="6" paint-order="stroke" font-size="37" font-weight="bold">5</text></svg>원본 480번</div></div>
+<figcaption>그림 11　처음과 끝에 함께 보이는 영역이 좁아 점들이 각각 왼쪽과 오른쪽에 모였다.</figcaption>
+<h2>누적 오차의 기준을 바꾼 이유</h2>
+<p>처음에는 60프레임마다 수동점으로 구한 H를 연결해 기준으로 삼았다. 시험점 다섯 개를 투영할 때 분모의 부호가 섞였고 모든 간격에서 오차가 약 2,800px에 달했다. 그래서 양 끝에서 직접 확인할 수 있는 점으로 다시 평가했다. 두 평가의 차이는 기준이 바뀐 결과다.</p>
+<p>5프레임 간격에서는 96번을 연결해야 했다. 30에서는 16번만 연결하고도 평균 140.88개의 inlier를 확보했다. 이 장면에서는 30이 가장 유리했지만 다섯 점이 겹치는 좁은 구간에 대한 결과다.</p>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E8　 /　 REFERENCE FRAME</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>08　 /　 10</b></footer><main><h1>기준 프레임이 바꾼 캔버스 크기</h1>
+<aside><b>예측　</b>첫 장에 맞추면 마지막 장이 한쪽으로 크게 늘어날 수 있다. 가운데 장을 기준으로 하면 양 끝의 변형이 나뉘어 필요한 캔버스가 작아질 것으로 예상했다.</aside>
+<h2>같은 인접 변환을 두 좌표계에 연결하기</h2>
+<p>H₀₁은 0번을 1번으로, H₁₂는 1번을 2번으로 옮긴다. 열벡터를 사용해 첫 장 기준에서는 마지막 장에 H₀₁⁻¹ H₁₂⁻¹을 적용했다. 가운데 장 기준에서는 첫 장에 H₀₁을, 마지막 장에 H₁₂⁻¹을 적용했다.</p>
+<table class="">
+<tr><th>기준</th><th>캔버스 (가로 × 세로)</th><th>면적 (px)</th><th>첫 장 면적비</th><th>끝 장 면적비</th><th>결과</th></tr>
+<tr><td>첫 장</td><td>11,990 × 5,692</td><td>68,247,080</td><td>1.000</td><td>34.589</td><td>한도 초과</td></tr>
+<tr class="sel"><td>가운데 장</td><td>3,506 × 1,194</td><td>4,186,164</td><td>1.817</td><td>1.532</td><td>합성 완료</td></tr>
+</table>
+<figcaption>면적비는 각 프레임의 네 모서리를 투영한 사각형의 면적을 투영 전 면적으로 나눠 구했다.</figcaption>
+<svg viewBox="0 0 660 175"><rect width="660" height="175" fill="#f4f8f9"/><rect x="27" y="15" width="282" height="134" fill="#d4e4e7" stroke="#537783"/><rect x="27" y="121" width="82.46" height="28" fill="#087972"/><g font-size="13" fill="#17394a"><text x="44" y="39">첫 장 기준　11,990 × 5,692</text><path d="M110 136H339" stroke="#087972"/><text x="348" y="141" fill="#087972">가운데 장 기준　3,506 × 1,194</text><text x="348" y="58">가운데 장을 기준으로 바꾸면</text><text x="346" y="98" font-size="28" font-weight="bold">면적 93.87% 감소</text></g></svg>
+<figcaption>그림 12　두 캔버스의 가로와 세로를 같은 축척으로 그렸다. 비교를 위해 왼쪽 아래 모서리를 맞췄다.</figcaption>
+<img src="results_final/E8/ref_1.jpg">
+<figcaption>그림 13　가운데 장 기준의 합성 결과. 검은 외곽은 원영상에서 대응하는 좌표가 없는 영역이다.</figcaption>
+<h2>첫 장 기준에서 합성이 중단된 이유</h2>
+<p>첫 장을 기준으로 했을 때 모서리로 계산한 캔버스는 가운데 장 기준의 약 16.3배였다. 메모리 사용을 제한하기 위해 둔 2천만 픽셀 한도를 넘어 영상 생성은 중단했다. 이때의 면적은 생성한 이미지의 유효 픽셀 수가 아니라 투영된 모서리를 포함하는 직사각형의 크기다.</p>
+<p>가운데 장을 기준으로 바꾸면 끝 장의 면적비가 34.589에서 1.532로 줄었다. 같은 매칭으로도 양 끝의 확대 정도가 달라져 최종 파노라마에는 가운데 장을 사용했다.</p>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>E9　 /　 PARALLAX</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>09　 /　 10</b></footer><main><h1>옆으로 이동한 영상에서 연결이 끊긴 이유</h1>
+<aside><b>예측　</b>옆으로 움직이면 가까운 난간과 뒤쪽 계단이 서로 다른 거리만큼 이동해 하나의 H로 전체를 맞추기 어려울 것으로 예상했다.</aside>
+<table class="">
+<tr><th>촬영</th><th>프레임 쌍</th><th>매칭 수</th><th>inlier 수</th><th>inlier 비율</th><th>평균 inlier 오차</th></tr>
+<tr><td>Set 1</td><td>0 → 1</td><td>7</td><td>6</td><td>85.71%</td><td>0.481px</td></tr>
+<tr><td>Set 1</td><td>1 → 2</td><td>24</td><td>11</td><td>45.83%</td><td>0.854px</td></tr>
+<tr><td>Set 2</td><td>0 → 1</td><td>11</td><td>재추정 중단</td><td>—</td><td>—</td></tr>
+<tr><td>Set 2</td><td>1 → 2</td><td>16</td><td>6</td><td>37.50%</td><td>0.662px</td></tr>
+<tr><td>Set 2</td><td>2 → 3</td><td>13</td><td>5</td><td>38.46%</td><td>0.072px</td></tr>
+</table>
+<h2>첫 번째 쌍의 대응점 분포</h2>
+<svg viewBox="0 0 2560 720"><image href="set2_frames/frame_000.jpg" width="1280" height="720"/><image href="set2_frames/frame_001.jpg" x="1280" width="1280" height="720"/><path d="M1173 115 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1173 115 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1173" cy="115" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M1172 130 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1172 130 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1172" cy="130" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M1170 175 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1170 175 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1170" cy="175" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M1167 279 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1167 279 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1167" cy="279" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M1170 194 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1170 194 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1170" cy="194" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M1168 237 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1168 237 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1168" cy="237" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M1169 215 L2183 378" stroke="#273745" stroke-width="10"/><path d="M1169 215 L2183 378" stroke="#ffb541" stroke-width="5"/><circle cx="1169" cy="215" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2183" cy="378" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><path d="M504 356 L2152 380" stroke="#273745" stroke-width="10"/><path d="M504 356 L2152 380" stroke="#ffb541" stroke-width="5"/><circle cx="504" cy="356" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/><circle cx="2152" cy="380" r="10" fill="#ffb541" stroke="#122636" stroke-width="4"/></svg>
+<figcaption>그림 14　Set 2의 0→1에서 재추정 전에 남은 후보 8개. 오른쪽 영상에서 선이 두 곳으로 모인다.</figcaption>
+<p>후보 8개 중 7개가 다음 프레임의 (903, 378)로, 나머지 하나는 (872, 380)으로 연결됐다. 거리 비율 검사를 통과해도 여러 점이 같은 특징점을 선택할 수 있었다. 목적지 점이 두 곳뿐이라 DLT로 H를 다시 구할 수 없었고, 첫 장부터 끝 장까지 연결하는 과정이 여기서 끊겼다.</p>
+<div class="grid"><div><svg viewBox="0 0 1280 720"><image href="results_final/E9/set2_stitch_pair_1.jpg" width="1280" height="720"/></svg>1 → 2　전체</div><div><svg viewBox="0 2130 1678 944"><image href="results_final/E9/set2_stitch_pair_2.jpg" width="1678" height="3331"/></svg>2 → 3　하단 확대</div></div>
+<figcaption>그림 15　나머지 두 쌍의 개별 합성 결과. 계단이 한 점으로 늘어지거나 한쪽으로 몰리는 현상이 나타났다.</figcaption>
+<p>평면 장면이나 순수 회전에서는 하나의 H로 대응을 설명할 수 있다. 옆으로 이동한 영상은 깊이에 따라 시차가 달라진다. 마지막 쌍의 오차가 0.072px로 작아도 다섯 점에 대한 값이라 영상 전체의 정합을 보장하지 않았다.</p>
+</main></section>
+<section><header><b>COMPUTER VISION　 /　 2026–2</b><span>DISCUSSION　 /　 DEVELOPMENT LOG</span></header><footer><span>인공지능공학과　12236638　김예린</span><b>10　 /　 10</b></footer><main><h1>결과 해석과 개발 기록</h1>
+<h2>이 장면에서 선택한 방법</h2>
+<p>축소 실험에서는 검출기만 바꿨을 때보다 기술자의 표본 간격까지 바꿨을 때 차이가 컸다. 최종 합성에는 세 개선을 적용한 DoG 기반 기술자와 ratio 0.75를 사용했다. 좌표를 정규화하고 전체 inlier로 다시 적합한 뒤, 가운데 장을 기준으로 역방향 양선형 보간과 전체 폭 혼합을 적용했다.</p>
+<p>계단과 난간은 한 화면에 담겼지만 평면 투영에서는 양 끝이 늘어나고 검은 여백이 남았다. 휴대폰 파노라마 모드에서는 촬영하면서 진행 방향과 이어지는 범위를 볼 수 있다. 이번에는 촬영 후 선택한 세 장을 한 평면에 놓았다. 다음에는 같은 영상을 원통에 투영해 양 끝의 면적 변화와 잘라내야 하는 영역을 비교하고 싶다.</p>
+<h2>구현하면서 추가한 처리</h2>
+<table class="left">
+<tr><th>관찰 및 근거</th><th>적용 내용과 비교 결과</th></tr>
+<tr><td>DLT의 좌표 크기 차이</td><td>과제 §2.2의 힌트를 따라 중심 이동과 스케일 조정을 적용했다. 재추정 시 정규화를 빼면 첫 쌍 오차가 10.144에서 11.154px로 커졌다.</td></tr>
+<tr><td>E8의 큰 캔버스</td><td>메모리 한도를 유지하고 기준별로 예외를 처리했다. 이전에는 첫 오류에서 저장이 중단됐다. 한도를 해제하는 실험은 하지 않았다.</td></tr>
+<tr><td>E7의 불안정한 기준</td><td>처음과 마지막 영상에서 직접 표시한 대응점으로 오차를 구했다. 이전 수동 H 연결 결과도 E7_summary에 보관했다.</td></tr>
+</table>
+<h2>날짜별 시행착오와 AI 활용</h2>
+<table class="left">
+<tr><th>날짜</th><th>확인한 문제와 변경 내용</th></tr>
+<tr><td>12.14</td><td>ChatGPT에 NumPy 구현 초안과 실험 구성을 요청했다. 합성 영상으로 기본 동작을 확인하고 이 수치는 본실험에서 제외했다.</td></tr>
+<tr><td>12.15</td><td>AI 초안의 정답 기준이 3px이었다. 제공된 test_pairs.py와 대조해 2px로 바꿨다. RANSAC의 3px 기준은 별도로 유지했다.</td></tr>
+<tr><td>12.15</td><td>축소 영상의 정답 수가 적어 기술자 요소를 하나씩 추가하고 제거했다. E8은 기준별로 저장하고 E7은 처음과 끝에서 점을 다시 골랐다.</td></tr>
+<tr><td>12.16</td><td>ChatGPT와 실행 환경을 다시 점검했다. 추출 인덱스와 회전 실험이 달라져 OpenCV 버전을 고정하고 그래프용 pandas를 추가했다. E6 경계와 E9 중복 대응도 확인했다.</td></tr>
+</table>
+<p>촬영과 수동점 선택은 직접 했다. AI가 제안한 실험별 저장 구조는 조건을 대조하기 쉬워 유지했다. 보고서 문장과 그림 구성에도 AI를 활용했고, 난간이 두 겹으로 보인다는 초안은 확대 영상과 경계 측정값을 확인한 뒤 관찰한 범위로 수정했다.</p>
+<h2>참고 자료와 재현</h2>
+<figcaption>컴퓨터비전 강의자료 Local Features, Panorama 및 과제 제공 extract_frames.py, test_pairs.py.<br>D. G. Lowe (2004), “Distinctive Image Features from Scale-Invariant Keypoints,” IJCV 60, 91–110. <a href="https://doi.org/10.1023/B:VISI.0000029664.99615.94">DOI</a></figcaption>
+<figcaption><a href="https://github.com/yelin0342-a11y/Computer-Vision-Panorama">github.com/yelin0342-a11y/Computer-Vision-Panorama</a>　·　<code>python reproduce.py --experiment all</code></figcaption>
+</main></section></html>
