@@ -177,7 +177,7 @@ class Runner:
         rows = []
         for ratio in [None, 0.6, 0.75, 0.9]:
             for i, m in enumerate(self.matches(ratio=ratio)):
-                row = {"ratio": str(ratio), "pair": i, "matches": len(m)}
+                row = {"ratio": str(ratio), "pair": i, "matches": len(m), "draws": 500 if len(m)>=4 else 0}
                 try:
                     H, mask, s = ransac(m, 500, 3, self.a.seed)
                     p = s["inlier_ratio"]
@@ -469,7 +469,8 @@ class Runner:
                 row = {"set": key, "pair": i, "matches": len(m)}
                 try:
                     H, mask, s = ransac(m, 500, 3, self.a.seed)
-                    Hs.append(H)
+                    z = np.c_[corners(ims[i]),np.ones(4)] @ H[2]
+                    row.update(H=H.tolist(), z_min=float(z.min()), z_max=float(z.max()))
                     row.update(
                         inliers=s["inliers"],
                         inlier_ratio=s["inlier_ratio"],
@@ -488,12 +489,18 @@ class Runner:
                         )
                     self.pic("E9", f"{key}_pair_{i}", show)
                     try:
+                        check_domain(H,a)
                         pair_img, _ = stitch([a, b], [H, np.eye(3)])
+                        Hs.append(H)
                         self.pic("E9", f"{key}_stitch_pair_{i}", pair_img)
                     except (ValueError, np.linalg.LinAlgError) as exc:
                         row["warp_failure"] = str(exc)
                 except (ValueError, np.linalg.LinAlgError) as e:
                     row["failure"] = str(e)
+                    show = np.concatenate(ims[i:i+2],axis=1)
+                    for x,y,u,v in m:
+                        cv2.line(show,(round(x),round(y)),(round(u)+ims[i].shape[1],round(v)),(0,0,220),1)
+                    self.pic("E9",f"{key}_pair_{i}",show)
                 rows.append(row)
             if len(Hs) == len(ims) - 1:
                 try:

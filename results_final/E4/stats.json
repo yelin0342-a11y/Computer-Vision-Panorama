@@ -76,8 +76,8 @@
     "iterations": 20,
     "tau": 1,
     "successful_runs": 10,
-    "mean_inliers": 5.6,
-    "variance_inliers": 1.0399999999999998
+    "mean_inliers": 5.8,
+    "variance_inliers": 0.96
   },
   {
     "pair": 1,
@@ -92,16 +92,16 @@
     "iterations": 20,
     "tau": 10,
     "successful_runs": 10,
-    "mean_inliers": 14.4,
-    "variance_inliers": 5.24
+    "mean_inliers": 13.5,
+    "variance_inliers": 6.45
   },
   {
     "pair": 1,
     "iterations": 100,
     "tau": 1,
     "successful_runs": 10,
-    "mean_inliers": 6.1,
-    "variance_inliers": 1.4899999999999998
+    "mean_inliers": 6.4,
+    "variance_inliers": 0.44000000000000006
   },
   {
     "pair": 1,
@@ -116,16 +116,16 @@
     "iterations": 100,
     "tau": 10,
     "successful_runs": 10,
-    "mean_inliers": 15.6,
-    "variance_inliers": 0.24
+    "mean_inliers": 14.9,
+    "variance_inliers": 0.09
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 1,
     "successful_runs": 10,
-    "mean_inliers": 6.4,
-    "variance_inliers": 0.8400000000000001
+    "mean_inliers": 6.7,
+    "variance_inliers": 0.21000000000000002
   },
   {
     "pair": 1,
@@ -140,7 +140,7 @@
     "iterations": 500,
     "tau": 10,
     "successful_runs": 10,
-    "mean_inliers": 15.9,
-    "variance_inliers": 0.09
+    "mean_inliers": 15.0,
+    "variance_inliers": 0.0
   }
 ]

@@ -1,5 +1,5 @@
 ﻿interval,pair_count,failed_pairs,common_last_src_frame,mean_inliers,last_frame_error_px,status
-5,96,0,480,239.98958333333334,2792.007906024698,manual-chain proxy
-15,32,0,480,191.65625,2799.5007350913793,manual-chain proxy
-30,16,0,480,140.875,2800.7761553494393,manual-chain proxy
-60,8,0,480,78.5,2784.362977567989,manual-chain proxy
+5,96,0,480,235.64583333333334,2791.5426207948476,manual-chain proxy
+15,32,0,480,188.34375,2799.215183012823,manual-chain proxy
+30,16,0,480,138.3125,2799.91795920943,manual-chain proxy
+60,8,0,480,76.375,2785.1315834898037,manual-chain proxy

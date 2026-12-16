@@ -1,7 +1,7 @@
 """Compare the full rerun with the archived CSV tables."""
 
 import csv
-import math
+import math, json
 import sys
 from pathlib import Path
 
@@ -14,6 +14,9 @@ def read(path):
 def equal(a, b):
     if a == b:
         return True
+    if a.startswith("[[") and b.startswith("[["):
+        import numpy as np
+        return np.allclose(json.loads(a),json.loads(b),atol=1e-6,rtol=1e-9)
     try:
         return math.isclose(float(a), float(b), abs_tol=1e-6, rel_tol=1e-9)
     except (ValueError, TypeError):

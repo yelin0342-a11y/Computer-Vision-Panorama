@@ -1,0 +1,43 @@
+{
+  "method": "Independent SIFT / RANSAC homography inlier selection / robust SO(3) fit on normalized camera rays; cross-check only",
+  "assumptions": {
+    "horizontal_fov_deg": 70.0,
+    "square_pixels": true,
+    "principal_point": "image center",
+    "pure_rotation_approximation": true
+  },
+  "start_frame": 0,
+  "end_frame": 530,
+  "frame_size": [
+    1280,
+    720
+  ],
+  "opencv_version": "4.13.0",
+  "results": [
+    {
+      "interval": 15,
+      "pairs": 36,
+      "yaw_deg": 63.389935121800015,
+      "rotation_angle_deg": 63.7699392750495,
+      "min_homography_inliers": 924,
+      "median_ray_residual_px_equivalent": 0.8988107599021238
+    },
+    {
+      "interval": 30,
+      "pairs": 18,
+      "yaw_deg": 63.68195226425312,
+      "rotation_angle_deg": 64.05230451515773,
+      "min_homography_inliers": 821,
+      "median_ray_residual_px_equivalent": 1.6087034113398384
+    },
+    {
+      "interval": 60,
+      "pairs": 9,
+      "yaw_deg": 64.09198621742463,
+      "rotation_angle_deg": 64.45007947109134,
+      "min_homography_inliers": 681,
+      "median_ray_residual_px_equivalent": 2.3018948761033013
+    }
+  ],
+  "limitations": "Not a physical sensor measurement. Translation, camera calibration error, lens distortion and stabilization can bias this estimate. Does not replace original extract_frames.py summary."
+}

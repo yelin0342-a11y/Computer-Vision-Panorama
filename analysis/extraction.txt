@@ -1,0 +1,13 @@
+final_data/set1 hevc 159300/5311 17.703333 531 []
+summary matches except path
+3 frames 2 different files; max / mean abs BGR 1 1.0489004629629629e-05
+set2_frames hevc 154800/5161 17.203333 516 []
+summary matches except path
+4 frames 1 different files; max / mean abs BGR 2 2.1882233796296296e-05
+final_data/every5_official hevc 159300/5311 17.703333 531 []
+summary matches except path
+107 frames 43 different files; max / mean abs BGR 7 3.968785154897888e-05
+5 96 pairs source bytes OK
+15 32 pairs source bytes OK
+30 16 pairs source bytes OK
+60 8 pairs source bytes OK

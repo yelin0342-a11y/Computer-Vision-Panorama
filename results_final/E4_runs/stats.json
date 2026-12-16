@@ -662,7 +662,7 @@
     "iterations": 20,
     "tau": 1,
     "run": 4,
-    "inliers": 5
+    "inliers": 6
   },
   {
     "pair": 1,
@@ -697,7 +697,7 @@
     "iterations": 20,
     "tau": 1,
     "run": 9,
-    "inliers": 5
+    "inliers": 6
   },
   {
     "pair": 1,
@@ -774,7 +774,7 @@
     "iterations": 20,
     "tau": 10,
     "run": 0,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
@@ -788,63 +788,63 @@
     "iterations": 20,
     "tau": 10,
     "run": 2,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 20,
     "tau": 10,
     "run": 3,
+    "inliers": 8
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 4,
+    "inliers": 15
+  },
+  {
+    "pair": 1,
+    "iterations": 20,
+    "tau": 10,
+    "run": 5,
     "inliers": 9
   },
   {
     "pair": 1,
     "iterations": 20,
     "tau": 10,
-    "run": 4,
-    "inliers": 15
-  },
-  {
-    "pair": 1,
-    "iterations": 20,
-    "tau": 10,
-    "run": 5,
-    "inliers": 11
-  },
-  {
-    "pair": 1,
-    "iterations": 20,
-    "tau": 10,
     "run": 6,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 20,
     "tau": 10,
     "run": 7,
-    "inliers": 15
+    "inliers": 14
   },
   {
     "pair": 1,
     "iterations": 20,
     "tau": 10,
     "run": 8,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 20,
     "tau": 10,
     "run": 9,
-    "inliers": 15
+    "inliers": 14
   },
   {
     "pair": 1,
     "iterations": 100,
     "tau": 1,
     "run": 0,
-    "inliers": 5
+    "inliers": 6
   },
   {
     "pair": 1,
@@ -865,7 +865,7 @@
     "iterations": 100,
     "tau": 1,
     "run": 3,
-    "inliers": 6
+    "inliers": 5
   },
   {
     "pair": 1,
@@ -886,7 +886,7 @@
     "iterations": 100,
     "tau": 1,
     "run": 6,
-    "inliers": 3
+    "inliers": 6
   },
   {
     "pair": 1,
@@ -984,14 +984,14 @@
     "iterations": 100,
     "tau": 10,
     "run": 0,
-    "inliers": 15
+    "inliers": 14
   },
   {
     "pair": 1,
     "iterations": 100,
     "tau": 10,
     "run": 1,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
@@ -1005,7 +1005,7 @@
     "iterations": 100,
     "tau": 10,
     "run": 3,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
@@ -1019,14 +1019,14 @@
     "iterations": 100,
     "tau": 10,
     "run": 5,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 100,
     "tau": 10,
     "run": 6,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
@@ -1040,21 +1040,21 @@
     "iterations": 100,
     "tau": 10,
     "run": 8,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 100,
     "tau": 10,
     "run": 9,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 1,
     "run": 0,
-    "inliers": 5
+    "inliers": 6
   },
   {
     "pair": 1,
@@ -1089,14 +1089,14 @@
     "iterations": 500,
     "tau": 1,
     "run": 5,
-    "inliers": 5
+    "inliers": 6
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 1,
     "run": 6,
-    "inliers": 5
+    "inliers": 6
   },
   {
     "pair": 1,
@@ -1194,28 +1194,28 @@
     "iterations": 500,
     "tau": 10,
     "run": 0,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 1,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 2,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 3,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
@@ -1229,34 +1229,34 @@
     "iterations": 500,
     "tau": 10,
     "run": 5,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 6,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 7,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 8,
-    "inliers": 16
+    "inliers": 15
   },
   {
     "pair": 1,
     "iterations": 500,
     "tau": 10,
     "run": 9,
-    "inliers": 16
+    "inliers": 15
   }
 ]

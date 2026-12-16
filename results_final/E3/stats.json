@@ -3,56 +3,56 @@
     "pair": 0,
     "normalized": false,
     "refit": false,
-    "mean_check_error_px": 12.207753812338556,
+    "mean_check_error_px": 12.207753812315733,
     "inliers": 6
   },
   {
     "pair": 0,
     "normalized": false,
     "refit": true,
-    "mean_check_error_px": 11.154303046586843,
+    "mean_check_error_px": 11.154303063892687,
     "inliers": 6
   },
   {
     "pair": 0,
     "normalized": true,
     "refit": false,
-    "mean_check_error_px": 12.207753812415865,
+    "mean_check_error_px": 12.207753812415607,
     "inliers": 6
   },
   {
     "pair": 0,
     "normalized": true,
     "refit": true,
-    "mean_check_error_px": 10.143806258241145,
+    "mean_check_error_px": 10.14380625824106,
     "inliers": 6
   },
   {
     "pair": 1,
     "normalized": false,
     "refit": false,
-    "mean_check_error_px": 8.621096235668368,
+    "mean_check_error_px": 8.621096235697124,
     "inliers": 11
   },
   {
     "pair": 1,
     "normalized": false,
     "refit": true,
-    "mean_check_error_px": 8.613726736212922,
+    "mean_check_error_px": 8.613726734465319,
     "inliers": 11
   },
   {
     "pair": 1,
     "normalized": true,
     "refit": false,
-    "mean_check_error_px": 8.621096235652733,
+    "mean_check_error_px": 8.621096235652777,
     "inliers": 11
   },
   {
     "pair": 1,
     "normalized": true,
     "refit": true,
-    "mean_check_error_px": 8.657153189330723,
+    "mean_check_error_px": 8.657153189330733,
     "inliers": 11
   }
 ]

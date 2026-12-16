@@ -5,7 +5,7 @@
     "canvas_height": 5692,
     "canvas_area": 68247080,
     "stretch_frame_0": 1.0,
-    "stretch_frame_2": 34.588610540259914,
+    "stretch_frame_2": 34.58861054025709,
     "status": "unstable/oversized canvas"
   },
   {
@@ -13,8 +13,8 @@
     "canvas_width": 3506,
     "canvas_height": 1194,
     "canvas_area": 4186164,
-    "stretch_frame_0": 1.817218052782365,
-    "stretch_frame_2": 1.5316042803368832,
+    "stretch_frame_0": 1.8172180527823587,
+    "stretch_frame_2": 1.5316042803368803,
     "status": "success"
   }
 ]

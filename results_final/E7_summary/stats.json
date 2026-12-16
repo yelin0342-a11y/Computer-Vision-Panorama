@@ -4,8 +4,8 @@
     "pair_count": 96,
     "failed_pairs": 0,
     "common_last_src_frame": 480,
-    "mean_inliers": 239.98958333333334,
-    "last_frame_error_px": 2792.007906024698,
+    "mean_inliers": 235.64583333333334,
+    "last_frame_error_px": 2791.5426207948476,
     "status": "manual-chain proxy"
   },
   {
@@ -13,8 +13,8 @@
     "pair_count": 32,
     "failed_pairs": 0,
     "common_last_src_frame": 480,
-    "mean_inliers": 191.65625,
-    "last_frame_error_px": 2799.5007350913793,
+    "mean_inliers": 188.34375,
+    "last_frame_error_px": 2799.215183012823,
     "status": "manual-chain proxy"
   },
   {
@@ -22,8 +22,8 @@
     "pair_count": 16,
     "failed_pairs": 0,
     "common_last_src_frame": 480,
-    "mean_inliers": 140.875,
-    "last_frame_error_px": 2800.7761553494393,
+    "mean_inliers": 138.3125,
+    "last_frame_error_px": 2799.91795920943,
     "status": "manual-chain proxy"
   },
   {
@@ -31,8 +31,8 @@
     "pair_count": 8,
     "failed_pairs": 0,
     "common_last_src_frame": 480,
-    "mean_inliers": 78.5,
-    "last_frame_error_px": 2784.362977567989,
+    "mean_inliers": 76.375,
+    "last_frame_error_px": 2785.1315834898037,
     "status": "manual-chain proxy"
   }
 ]

@@ -48,6 +48,9 @@ def harris(a, limit=800):
 def dog(a, limit=800, octaves=3):
     """Compare each interior DoG response with 8 + 9 + 9 neighbors. Return x, y and relative scale."""
     pts = []
+    # Each sigma is additional blur on the octave input. The third level
+    # seeds the next octave after decimation. s is a nominal grid factor,
+    # not an estimate of the absolute optical blur.
     base = a
     for o in range(octaves):
         if min(base.shape) < 32:
@@ -192,6 +195,8 @@ def normpts(p):
 def project(H, p):
     t = np.column_stack([p, np.ones(len(p))]) @ H.T
     with np.errstate(divide="ignore", invalid="ignore"):
+        pole = np.abs(t[:, 2]) <= 1e-12 * np.linalg.norm(H[2]) * np.sqrt(1 + np.sum(p**2,axis=1))
+        t[pole, 2] = np.nan
         return t[:, :2] / t[:, 2:]
 
 
@@ -200,6 +205,19 @@ def dlt(m, normalize=True):
     if len(m) < 4:
         raise ValueError("fewer than four correspondences")
     p, q = m[:, :2], m[:, 2:]
+    if not np.isfinite(m).all():
+        raise ValueError("nonfinite coordinates")
+    if len(m) == 4:
+        # Any repeated point also forces a zero-area triangle.
+        for pts in (p,q):
+            a,b,c,d = pts
+            for x,y,z in ((a,b,c),(a,b,d),(a,c,d),(b,c,d)):
+                u,v = y-x
+                r,s = z-x
+                if abs(u*s-v*r) <= 1e-9 * max(1.,u*u+v*v+r*r+s*s):
+                    raise ValueError("collinear or repeated sample")
+    elif min(len(np.unique(t,axis=0)) for t in (p,q)) < 4:
+        raise ValueError("insufficient distinct points")
     T = U = np.eye(3)
     if normalize:
         p, T = normpts(p)
@@ -219,6 +237,8 @@ def dlt(m, normalize=True):
         raise ValueError("degenerate sample")
     _, _, vt = np.linalg.svd(A, full_matrices=len(A) < 9)
     H = np.linalg.inv(U) @ vt[-1].reshape(3, 3) @ T
+    if not np.isfinite(H).all() or np.linalg.cond(H) >= 1e12:
+        raise ValueError("singular or ill-conditioned H")
     return H / (H[2, 2] if abs(H[2, 2]) > 1e-12 else np.linalg.norm(H))
 
 
@@ -226,18 +246,35 @@ def errors(H, m):
     return np.linalg.norm(project(H, m[:, :2]) - m[:, 2:], axis=1)
 
 
+def support(e, m, tau, conflicts):
+    mask = np.isfinite(e) & (e <= tau)
+    # A coordinate votes once. Resolve collisions by increasing residual.
+    if conflicts:
+        ids = np.flatnonzero(mask)
+        src, dst = set(), set()
+        for i in ids[np.argsort(e[ids], kind="stable")]:
+            a,b = tuple(m[i,:2]), tuple(m[i,2:])
+            if a in src or b in dst:
+                mask[i] = False
+            else:
+                src.add(a)
+                dst.add(b)
+    return mask
+
+
 def ransac(m, iters=500, tau=3, seed=0, normalize=True, refit=True):
     """Select by support, then residual sum. Refit once and recompute support."""
     if len(m) < 4:
         raise ValueError("insufficient matches")
     rng = np.random.default_rng(seed)
+    conflicts = any(len(np.unique(t,axis=0)) < len(m) for t in np.hsplit(m,2))
     best = None
     score = (-1, -np.inf)
     for i in range(iters):
         try:
             H = dlt(m[rng.choice(len(m), 4, replace=False)], normalize)
             e = errors(H, m)
-            mask = np.isfinite(e) & (e <= tau)
+            mask = support(e, m, tau, conflicts)
             n = int(mask.sum())
             s = (n, -float(e[mask].sum()))
             if s > score:
@@ -252,7 +289,9 @@ def ransac(m, iters=500, tau=3, seed=0, normalize=True, refit=True):
     if refit:
         H = dlt(m[mask], normalize)
     e = errors(H, m)
-    mask = np.isfinite(e) & (e <= tau)
+    mask = support(e, m, tau, conflicts)
+    if mask.sum() < 4:
+        raise ValueError("fewer than four independent inliers after refit")
     return (
         H,
         mask,
@@ -283,11 +322,27 @@ def corners(img):
     return np.array([[0, 0], [w - 1, 0], [w - 1, h - 1], [0, h - 1]], float)
 
 
+def check_domain(H, im):
+    # The affine denominator takes its extrema at rectangle vertices.
+    if not np.isfinite(H).all() or np.linalg.cond(H) >= 1e12:
+        raise ValueError("singular or ill-conditioned H")
+    c = corners(im)
+    z = np.c_[c, np.ones(4)] @ H[2]
+    eps = 1e-8 * np.max(np.abs(z))
+    if z.min() <= eps and z.max() >= -eps:
+        raise ValueError("projection pole in image")
+    return z
+
+
 def canvas(images, Hs):
+    for im,H in zip(images,Hs):
+        check_domain(H,im)
     pts = np.concatenate([project(H, corners(im)) for im, H in zip(images, Hs)])
     lo = np.floor(pts.min(0))
     hi = np.ceil(pts.max(0))
-    w, h = (hi - lo + 1).astype(int)
+    if not np.isfinite(pts).all() or np.max(hi-lo) >= 20_000_000:
+        raise ValueError("unstable/oversized canvas")
+    w,h = map(int, hi-lo+1)
     if not np.isfinite(pts).all() or w < 1 or h < 1 or w * h > 20_000_000:
         raise ValueError("unstable/oversized canvas")
     T = np.array([[1, 0, -lo[0]], [0, 1, -lo[1]], [0, 0, 1]])
@@ -296,6 +351,7 @@ def canvas(images, Hs):
 
 def warp(img, H, shape, direction="inverse", interp="bilinear"):
     """Return float RGB/BGR values and an independent geometric coverage mask."""
+    check_domain(H, img)
     h, w = shape
     ih, iw = img.shape[:2]
     out = np.zeros((h, w, 3), np.float32)
